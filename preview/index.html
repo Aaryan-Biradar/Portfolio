@@ -57,6 +57,7 @@ nav{justify-content:space-between;font-size:14px;margin-top:9px}
 
 main{display:flex;flex-direction:column;gap:1.7dvh}
 #preview{order:-1}
+#left{border-top:1px solid #d8d8d8;padding-top:1.4dvh}
 .caption{margin-top:5px}
 .row span{font-size:12px;gap:8px}
 aside{gap:2dvh}.thumb{width:9dvh}b{font-size:15px}em{margin:0;font-size:12px}
@@ -98,6 +99,10 @@ video{object-fit:contain}
 .row .pager{gap:5px;font-variant-numeric:tabular-nums;color:#555}
 .pager button{justify-content:center;width:30px;height:30px;font:20px/1 Arial;color:#222}
 .pager button:hover,.pager button:focus-visible{background:#eee;border-radius:50%}
+.pager .speaker-icon{position:static;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+.pager .speaker-icon path{stroke-dasharray:none;animation:none}
+.pager .volume-toggle{flex:none;margin-right:3px}
+@media(max-width:390px){.pager .speaker-icon{width:17px;height:17px}.pager .volume-toggle{margin-right:0}.row .pager{gap:1px}}
 aside button:hover b{text-decoration:underline;text-underline-offset:3px}
 @media(max-width:390px){.row .pager{gap:2px}.pager button{width:24px}}
 .about{grid-area:2/1;position:relative}
@@ -126,7 +131,7 @@ aside button:hover b{text-decoration:underline;text-underline-offset:3px}
 <script>
 const projects=[
 ['CADEX','Hack the North winner','I co-built CADEX to turn photos and a few measurements into editable 3D models.<span class="detail"> It writes CadQuery code, checks the geometry, and tries again if the shape doesn’t work. We won at Hack the North.</span>','https://youtu.be/ib4n04WRrVw',"cadex.mp4",5],
-['Quick, Draw!','Computer vision','You get 20 seconds to draw while two neural networks race to guess your sketch.<span class="detail"> Watch what happens when I add the lens. Both models go from guessing “pillow” to recognising a camera.</span>','https://boehseph.github.io/sketchy-ahh-ai/','posts/sketch-demo.mp4',0],
+['Sketchy AI','Computer vision','You get 20 seconds to draw while two neural networks race to guess your sketch.<span class="detail"> Watch what happens when I add the lens. Both models go from guessing “pillow” to recognising a camera.</span>','https://boehseph.github.io/sketchy-ahh-ai/','posts/sketch-demo.mp4',0],
 ['Amplitude','Intern recap','I built Amplitude’s Discord integration so teams can ask about product usage right in chat.<span class="detail"> Ask “How many people tried our new feature this week?” and get the answer in the same channel. It handled over 10,000 queries a week.</span>','https://amplitude.com/blog/analytics-in-discord','recap.mp4',6],
 ['cuThere','cuThere demo','I co-built cuThere so students can find campus events without following 120+ clubs on Instagram.<span class="detail"> A vision model reads over 200 flyers a week and pulls out event details. More than 1,000 students use it to search events and add them to their calendars.</span>','https://cuthere.app','campus.mp4',0],
 ['Tonybot','Hiwonder demo','I’m testing how well AI models can predict a humanoid robot’s next move.<span class="detail"> If the robot reaches for a block, will it pick it up or knock it over? I compare each prediction with what happens in a simulation or on the robot itself.</span>','https://www.youtube.com/watch?v=gru6s0TvfqI&t=222s','tonybot.mp4',222]]
@@ -142,36 +147,57 @@ const videos='videos/'
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
 document.body.classList.toggle('paused',reduced)
 const order=[2,4,1,3,0]
-let current=2,muted=false
+let current=2,muted=false,lastVolume=1
+function speakerIcon(silent){
+ return `<svg class="speaker-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z"/>${silent?'<path d="m16 9 5 6m0-6-5 6"/>':'<path d="M16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/>'}</svg>`
+}
+function syncVolume(v){
+ if(!v||!v.isConnected)return
+ muted=v.muted||v.volume===0
+ if(v.volume>0)lastVolume=v.volume
+ const btn=preview.querySelector('[data-volume]')
+ if(!btn)return
+ btn.innerHTML=speakerIcon(muted)
+ btn.setAttribute('aria-label',muted?'Unmute video':'Mute video')
+ btn.setAttribute('aria-pressed',String(muted))
+ btn.title=muted?'Unmute video':'Mute video'
+}
 async function playback(v){
- if(!v||reduced)return
- v.muted=muted
- v.onvolumechange=()=>{if(v.isConnected)muted=v.muted}
+ if(!v)return
+ v.muted=muted;v.volume=lastVolume
+ v.onvolumechange=()=>syncVolume(v)
+ syncVolume(v)
+ if(reduced)return
  try{await v.play()}catch(err){
   if(!v.isConnected||err.name!=='NotAllowedError')return
-  v.onvolumechange=null
   v.muted=true
   try{await v.play()}catch{/* Native controls remain available. */}
-  v.onvolumechange=()=>{if(v.isConnected)muted=v.muted}
  }
+ syncVolume(v)
 }
 function card(i){
 let [title,tag,desc,url,file,start]=projects[i]
 const links=[[sources[i],url],extras[i]].filter(Boolean).map(([label,href])=>`<a target="_blank" rel="noopener" href="${href}">${label}</a>`).join('')
 const media=`<video playsinline loop controls aria-label="${tag}" src="${i===1?file:(i===4?'':videos)+encodeURIComponent(file)}#t=${start}"></video>`
-return `<article><div class="media">${media}</div><div class="caption"><div class="row"><span>${links}</span><span class="pager"><button aria-label="Previous project" data-step="-1">←</button><output aria-label="Project position">${order.indexOf(i)+1} / ${order.length}</output><button aria-label="Next project" data-step="1">→</button></span></div><p>${desc}</p></div></article>`
+return `<article><div class="media">${media}</div><div class="caption"><div class="row"><span>${links}</span><span class="pager"><button class="volume-toggle" data-volume aria-label="Mute video" aria-pressed="false">${speakerIcon(muted)}</button><button aria-label="Previous project" data-step="-1">←</button><output aria-label="Project position">${order.indexOf(i)+1} / ${order.length}</output><button aria-label="Next project" data-step="1">→</button></span></div><p>${desc}</p></div></article>`
 }
 
 const notes=['Build editable CAD from photos','Two AIs race to name your sketch in 20 seconds','Query app usage in Discord','Turn club Instagram posts into a campus calendar','Test whether AI can predict a robot’s next move']
 const list=document.querySelector('aside'),preview=document.querySelector('#preview')
 const picks=new URLSearchParams(location.search).get('thumbs')
-const approvedThumbs=['approved-amplitude.jpg','a1.jpg','approved-quick-draw.jpg','approved-cuthere.jpg','approved-cadex.jpg']
+const approvedThumbs=['approved-amplitude.jpg','a1.jpg','approved-quick-draw.jpg','approved-cuthere-red.jpg','approved-cadex.jpg']
 function thumbnail(i){
  const id=order.indexOf(i)
  const file=/^[abc]{5}$/.test(picks||'')?picks[id]+id+'.jpg':approvedThumbs[id]
  return `<span class="media thumb"><img alt="" src="thumbs/${file}"></span>`
 }
 preview.addEventListener('click',event=>{
+ const volumeButton=event.target.closest('[data-volume]')
+ if(volumeButton){
+  const v=preview.querySelector('video')
+  if(v){if(v.muted||v.volume===0){v.muted=false;if(v.volume===0)v.volume=lastVolume}else v.muted=true;syncVolume(v)}
+  return
+ }
  const button=event.target.closest('[data-step]')
  if(!button)return
  const step=Number(button.dataset.step)

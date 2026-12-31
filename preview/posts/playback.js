@@ -1,5 +1,5 @@
 const demos=document.querySelectorAll('.product video')
-// Start once per visit, even if the reader scrolls back and forth around halfway.
+const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)')
 const inView=new WeakSet()
 const playback=new IntersectionObserver(entries=>{
  for(const {target:demo,intersectionRatio} of entries){
@@ -8,9 +8,14 @@ const playback=new IntersectionObserver(entries=>{
    inView.delete(demo)
   }else if(intersectionRatio>=0.5 && !inView.has(demo)){
    inView.add(demo)
-   demo.currentTime=0
-   demo.play().catch(()=>{})
+   if(!reducedMotion.matches){
+    demo.muted=true
+    demo.play().catch(()=>{})
+   }
   }
  }
 },{threshold:[0,0.5]})
 for(const demo of demos)playback.observe(demo)
+reducedMotion.addEventListener('change',event=>{
+ if(event.matches)for(const demo of demos)demo.pause()
+})

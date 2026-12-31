@@ -138,7 +138,7 @@ dialog button{display:block;margin:0 0 10px auto}
 <h1>Building Amplitude for Discord</h1>
 <p>I built a Discord integration that lets teams ask questions about their product and get a chart back without leaving the channel.</p>
 <figure class="product launch">
-<video src="discord-demo.mp4" width="1680" height="1050" preload="metadata" muted loop playsinline controls aria-label="Asking /amplitude about onboarding conversion and getting a funnel chart in Discord"></video>
+<video src="loops/discord-demo-1080.mp4" poster="loops/discord-demo-1080.jpg" width="1728" height="1080" style="height:auto;width:100%;aspect-ratio:1728/1080" preload="none" muted loop playsinline controls aria-label="Asking /amplitude about onboarding conversion and getting a funnel chart in Discord"></video>
 </figure>
 <p>Did conversion drop? The bot found that 70.1% of people who started onboarding sent their first message, right around the previous rate. It also flagged that the experiment was still too small to call a winner.</p>
 <h2>Why Discord?</h2>
@@ -148,12 +148,12 @@ dialog button{display:block;margin:0 0 10px auto}
 <h2 id="daily-active-users">Asking a follow-up</h2>
 <p>In <a href="amplitude-talk.mp4#t=244" data-talk="244">my intern presentation</a>, I asked how daily active users (DAU) were trending. The number dropped from 24,704 on Friday to 5,519 on Saturday.</p>
 <figure class="product dau">
-<video src="dau-demo.mp4" width="800" height="720" preload="metadata" muted loop playsinline controls aria-label="Discord daily active users, the Ask button and a week-over-week comparison chart"></video>
+<video src="loops/dau-demo-1080.mp4" poster="loops/dau-demo-1080.jpg" width="1200" height="1080" style="height:auto;width:100%;aspect-ratio:1200/1080" preload="none" muted loop playsinline controls aria-label="Discord daily active users, the Ask button and a week-over-week comparison chart"></video>
 </figure>
 <p>Were weekdays slowing down too? I clicked <b>Ask</b> to compare Thursday and Friday with the same days a week earlier. The bot replied in the thread with a chart. Thursday was up 0.1% and Friday was down 1.9%.</p>
 <p id="follow-up">I could also ask my own question. In <a href="https://amplitude.com/blog/analytics-in-discord">my launch demo</a>, I pasted the onboarding chart link into <code>/amplitude</code> and asked where people were dropping off. The bot broke down the funnel by plan and country.</p>
 <figure class="product follow">
-<video src="follow-up.mp4" width="1480" height="960" preload="metadata" muted loop playsinline controls aria-label="Asking Amplitude about onboarding drop-off in Discord and viewing charts by plan and country"></video>
+<video src="loops/follow-up-1080.mp4" poster="loops/follow-up-1080.jpg" width="1664" height="1080" style="height:auto;width:100%;aspect-ratio:1664/1080" preload="none" muted loop playsinline controls aria-label="Asking Amplitude about onboarding drop-off in Discord and viewing charts by plan and country"></video>
 </figure>
 <h2>Who’s asking?</h2>
 <p>The tricky part was that everyone in a Discord channel can see the same bot, but they don’t necessarily have access to the same data. I had to separate two things.</p>
@@ -163,7 +163,7 @@ dialog button{display:block;margin:0 0 10px auto}
 <figcaption>Installing the bot is a server decision. Access to data is individual.</figcaption>
 </figure>
 <figure class="product setup">
-<video src="discord-setup.mp4" width="800" height="760" preload="metadata" muted loop playsinline controls aria-label="Connecting my Discord account to Amplitude, choosing a server and authorizing the bot"></video>
+<video src="loops/discord-setup-1080.mp4" poster="loops/discord-setup-1080.jpg" width="1136" height="1080" style="height:auto;width:100%;aspect-ratio:1136/1080" preload="none" muted loop playsinline controls aria-label="Connecting my Discord account to Amplitude, choosing a server and authorizing the bot"></video>
 </figure>
 <p>In Amplitude’s Connected Apps settings, I connected my Discord account. Discord asked me to approve the connection through OAuth. That gives the integration a way to match my Discord identity to my Amplitude account without asking me for a password in chat.</p>
 <p>When I run a query, Amplitude uses my permissions. Once the answer appears in the thread, anyone who can read that channel can see it. That distinction matters when choosing where to ask.</p>
@@ -199,22 +199,6 @@ for(const link of document.querySelectorAll('[data-talk]')){
   talk.play().catch(()=>talk.focus())
  }
 }
-const demos=document.querySelectorAll('.product video')
-// Start once per visit, even if the reader scrolls back and forth around halfway.
-const inView=new WeakSet()
-const playback=new IntersectionObserver(entries=>{
- for(const {target:demo,intersectionRatio} of entries){
-  if(intersectionRatio===0){
-   demo.pause()
-   inView.delete(demo)
-  }else if(intersectionRatio>=0.5 && !inView.has(demo)){
-   inView.add(demo)
-   demo.currentTime=0
-   demo.play().catch(()=>{})
-  }
- }
-},{threshold:[0,0.5]})
-for(const demo of demos)playback.observe(demo)
 const modal=document.querySelector('dialog')
 document.querySelector('#watch').onclick=()=>{
  talk.pause()
@@ -245,5 +229,6 @@ const autoplay=!matchMedia('(prefers-reduced-motion: reduce)').matches
 video.src='../videos/recap.mp4#t=6'
 layout()
 </script>
+<script src="playback.js?v=20261231-loops"></script>
 </html>
 

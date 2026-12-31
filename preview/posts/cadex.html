@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>CADEX · Aaryan Biradar</title>
-<link rel="stylesheet" href="project.css">
+<link rel="stylesheet" href="project.css?v=20261231-loops">
 <header><a href="../index.html#cadex">← Aaryan Biradar</a><span>CADEX</span></header>
 <main class="guide">
 <small>CADEX &nbsp; / &nbsp; Hack the North · Winner</small>
@@ -11,7 +11,7 @@
 
 <p>Take a look at the circuit board in our demo. If you wanted to print a case for it, you’d have to measure the board, draw the outline and work out where to leave openings. Then you’d find out which measurements you got wrong.</p>
 <p>At Hack the North, we built CADEX to get from a few photos and measurements to a 3D model you can still edit. Our project won at the hackathon.</p>
-<figure class="product"><video style="aspect-ratio:16/9" src="cad-demo.mp4" preload="metadata" muted loop playsinline controls aria-label="Photographing the board, generating a CAD model and fitting the printed parts"></video><figcaption>Our build, from the board dimensions to the first physical fit.</figcaption></figure>
+<figure class="product"><video src="loops/cad-photo-1080.mp4" poster="loops/cad-photo-1080.jpg" width="1920" height="1080" style="height:auto;width:100%;aspect-ratio:1920/1080" preload="none" muted loop playsinline controls aria-label="Photographing the board and entering measurements in CADEX"></video><figcaption>Actual demo: photograph the board and add dimensions before generating a model.</figcaption></figure>
 <h2>How big is a pixel?</h2>
 <p>A close-up of a small board can fill the same photo as a much larger board taken from farther away. The image shows the shape, but it’s missing a ruler. That’s where the measurements come in.</p>
 <p>For example, if a board is 60 mm wide and an opening spans a quarter of that width in a straight-on photo, you have a starting estimate of 15 mm. You can measure that opening directly if the fit is important.</p>
@@ -19,10 +19,13 @@
 <h2>Why generate code?</h2>
 <p>CADEX writes Python using CadQuery, a library for building solid objects. Think of the steps you’d take to make a lid. Draw a rectangle, give it thickness, then cut a smaller rectangle out for the screen. Each step can be expressed in code.</p>
 <p>If the generated shape fails a geometry check, CADEX can try again. When it works, you have a recipe for making the part. If the screen opening needs another millimetre, you can change the cutout and rebuild the lid.</p>
+<figure class="product"><video src="loops/cad-generate-1080.mp4" poster="loops/cad-generate-1080.jpg" width="1920" height="1080" style="height:auto;width:100%;aspect-ratio:1920/1080" preload="none" muted loop playsinline controls aria-label="CADEX generating the CAD geometry and showing different model views"></video><figcaption>Actual CADEX demo: inspect the generated model and assembly views.</figcaption></figure>
 <h2>The fit test</h2>
 <p>A perfectly valid solid can still cover a port. My favourite part of the demo is the last few seconds, when the printed pieces come off the machine and we finally get to put the real board inside.</p>
 
+<figure class="product"><video src="loops/cad-print-fit-1080.mp4" poster="loops/cad-print-fit-1080.jpg" width="1920" height="1080" style="height:auto;width:100%;aspect-ratio:1920/1080" preload="none" muted loop playsinline controls aria-label="3D printing the case and fitting the real circuit board"></video><figcaption>Actual CADEX demo: print the pieces, assemble the case and compare it with the original idea.</figcaption></figure>
+
 <footer><a href="https://youtu.be/ib4n04WRrVw">Full demo</a><a href="https://devpost.com/software/cadex">Devpost</a><a href="../index.html#cadex">All projects</a></footer>
 </main>
-<script src="playback.js"></script>
+<script src="playback.js?v=20261231-loops"></script>
 </html>

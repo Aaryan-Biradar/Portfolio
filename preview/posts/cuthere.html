@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>cuThere · Aaryan Biradar</title>
-<link rel="stylesheet" href="project.css">
+<link rel="stylesheet" href="project.css?v=20261231-loops">
 <header><a href="../index.html#cuthere">← Aaryan Biradar</a><span>cuThere</span></header>
 <main class="guide">
 <small>cuThere &nbsp; / &nbsp; Campus events</small>
@@ -11,11 +11,12 @@
 
 <p>It’s Tuesday afternoon. You have two hours between classes and want to know what’s happening on campus. Which club’s Instagram would you check first?</p>
 <p>We built cuThere so you can start with the time you have free. More than 1,000 students use it to find events and add them to their calendars.</p>
-<figure class="product"><video style="aspect-ratio:960/440" src="campus-demo.mp4" preload="metadata" muted loop playsinline controls aria-label="Our team presenting the cuThere website and opening event listings"></video><figcaption>A clip from our campus demo. Pick an event to see the details alongside the original flyer.</figcaption></figure>
+<figure class="product"><video src="loops/campus-stage-1080.mp4" poster="loops/campus-stage-1080.jpg" width="2356" height="1080" style="height:auto;width:100%;aspect-ratio:2356/1080" preload="none" muted loop playsinline controls aria-label="Our team presenting the cuThere website and opening an event"></video><figcaption>Our on-stage demo, showing the website and opening an event listing.</figcaption></figure>
 <h2>The room number is in the picture</h2>
 <p>A club might write “See you Thursday!” in the caption and put the time, building and room number on the poster. A search through captions alone would miss most of what you need to actually get there.</p>
 <p>Each week, our pipeline processes over 200 flyers. A vision model reads the artwork alongside the caption and pulls out the event name, date, time and location. Once those details are separate fields, we can sort a movie night and a coding workshop by start time, even if their posters look nothing alike.</p>
 <figure class="flow"><span><strong>Club post</strong>Flyer + caption</span><i aria-hidden="true">→</i><span><strong>Vision model</strong>When and where?</span><i aria-hidden="true">→</i><span><strong>cuThere</strong>Search + save</span></figure>
+<figure class="product"><video src="loops/campus-flyer-fields-1080.mp4" poster="loops/campus-flyer-fields-1080.jpg" width="1920" height="1080" style="height:auto;width:100%;aspect-ratio:1920/1080" preload="none" muted loop playsinline controls aria-label="Animated illustration of an actual campus event poster becoming structured event fields"></video><figcaption>Illustration using a real Future Ready Conference flyer: its event name, date, location and time become searchable fields.</figcaption></figure>
 <h2>Two posters, one event</h2>
 <p>Say the chess club and the board games club both advertise the same tournament. One poster says “Campus Chess Open.” The other says “Chess Open with Friends.” Should you see both?</p>
 <p>We first narrow the search to plausible matches. For posts from the same club, a nearby date is a useful clue. Across different clubs we’re stricter, checking for similarities in the title and location. Only then do we ask Gemini to judge whether the posts describe the same event.</p>
@@ -23,5 +24,5 @@
 
 <footer><a href="https://cuthere.app">Try cuThere</a><a href="https://github.com/Aaryan-Biradar/cuThere">GitHub</a><a href="../index.html#cuthere">All projects</a></footer>
 </main>
-<script src="playback.js"></script>
+<script src="playback.js?v=20261231-loops"></script>
 </html>

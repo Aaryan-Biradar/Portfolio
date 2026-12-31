@@ -25,7 +25,7 @@ small{color:#666;font-size:14px}
 .guide footer{border-top:1px solid #ddd;padding-top:18px}
 
 .guide .product{padding:0;border:none;margin:20px 0}
-video{width:100%;display:block;border-radius:6px;background:#111}
+video{width:100%;height:auto;display:block;border-radius:6px;background:#111;object-fit:contain}
 figcaption{color:#666;font-size:14px;line-height:1.45;margin-top:10px}
 .flow span{flex:1;line-height:1.45;color:#666}
 .flow strong{color:#181818}
