@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tonybot · Aaryan Biradar</title>
+<link rel="stylesheet" href="project.css">
+<header><a href="../index.html#tonybot">← Aaryan Biradar</a><span>Tonybot</span></header>
+<main class="guide">
+<small>Tonybot &nbsp; / &nbsp; Robotics · In progress</small>
+<h1>Can AI predict what Tony will do next?</h1>
+
+<p>Put a block in front of a robot and ask it to reach forward. Will its hand stop short, push the block away, or pick it up? I’m interested in whether a model can tell the difference before the robot moves.</p>
+<figure class="product"><video style="aspect-ratio:16/9" src="tony-demo.mp4" preload="metadata" muted loop playsinline controls aria-label="Hiwonder demonstrating Tonybot with coloured blocks"></video><figcaption>Hiwonder’s demo, starting at 3:42. This shows the hardware I’m working with. My own experiments start with a single joint.</figcaption></figure>
+<h2>Starting with the right shoulder</h2>
+<p>Before I could test a prediction, I needed a way to repeat the same movement. Tony can already run a whole sequence of motions by number. For my first test, I wanted finer control. Could I move just the right arm from my laptop?</p>
+<p>I wrote a Python tool that finds Tony over Bluetooth Low Energy and sends a target position. On the robot, I added a command to the ESP32 program that tells servo 16, the right shoulder, where to move.</p>
+<figure class="flow"><span><strong>Laptop</strong>Send a target</span><i aria-hidden="true">→</i><span><strong>ESP32</strong>Check the range</span><i aria-hidden="true">→</i><span><strong>Servo 16</strong>Move the arm</span></figure>
+<p>For example, if I send <code>700</code>, the controller checks that the value falls between 250 and 700, then gives the servo one second to move there. Those numbers are positions in the servo’s control system. They don’t tell me where the hand will end up relative to the block.</p>
+<h2>What would count as a good prediction?</h2>
+<p>Imagine two trials with exactly the same arm movement. In one, the block sits just inside Tony’s reach. In the other, it’s a few centimetres farther away. A model could predict the arm motion perfectly and still get the outcome wrong.</p>
+<p>That’s the comparison I want to make next. Give the model the starting scene and the planned movement, record its prediction, then run the action in simulation or on Tony and compare where the block actually ends up.</p>
+
+<footer><a href="https://www.youtube.com/watch?v=gru6s0TvfqI&amp;t=222s">Hiwonder demo</a><a href="../index.html#tonybot">All projects</a></footer>
+</main>
+<script src="playback.js"></script>
+</html>

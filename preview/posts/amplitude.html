@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Amplitude · Aaryan Biradar</title>
+<style>
+*{box-sizing:border-box}
+body{margin:auto;width:91%;max-width:1280px;color:#181818;font:16px/1.5 "Segoe UI",Arial,sans-serif}
+header,nav,footer{display:flex;align-items:center;gap:20px;font-size:14px}
+header{justify-content:space-between;padding:3vh 0;border-bottom:1px solid #ddd}
+a{color:inherit;text-underline-offset:4px;text-decoration-color:#aaa}
+a:hover,a[aria-current]{text-decoration-color:currentColor;color:#111}
+nav{color:#737373}
+nav a:not([aria-current]){text-decoration:none}
+nav a:hover{text-decoration:underline}
+main{display:grid;gap:clamp(12px,2.3vh,24px);margin:3vh auto 1vh;width:min(100%,82vh,780px);grid-template-areas:"title" "video" "story" "links"}
+section{grid-area:title}
+h1{font-size:clamp(27px,4.4vh,42px);line-height:1.12;letter-spacing:-.045em;margin:5px 0 0}
+small{color:#666;font-size:14px}
+video{grid-area:video;display:block;width:100%;aspect-ratio:16/9;background:#111;border-radius:6px}
+article{grid-area:story;color:#454545;text-wrap:pretty}
+p{margin:0}
+p+p{margin-top:.65em}
+footer{grid-area:links}
+body[data-view=essay] main{grid-template-areas:"title" "story" "video" "links";max-width:620px}
+body[data-view=essay] article{font:18px/1.5 Georgia,serif}
+body[data-view=essay] video{max-width:60vh;justify-self:center}
+body[data-view=split] main{width:100%;grid-template-columns:36fr 56fr;column-gap:8%;grid-template-areas:"title video" "story video" "links video";align-content:center;min-height:72vh}
+body[data-view=split] video{align-self:center}
+@media(max-height:680px){
+ header{padding:1.6vh 0}main{margin:2vh auto;gap:9px;width:min(100%,76vh)}
+ article,body[data-view=essay] article{font-size:14px;line-height:1.35}
+ body[data-view=essay] video{max-width:50vh}
+}
+@media(max-width:760px){
+ header,nav,footer{gap:12px;font-size:13px}
+ header{flex-wrap:wrap}
+ main,body[data-view=split] main{width:100%;min-height:0;grid-template-columns:1fr;grid-template-areas:"title" "video" "story" "links"}
+ body[data-view=split] main{grid-template-areas:"video" "title" "story" "links"}
+ article,body[data-view=essay] article{font-size:15px;line-height:1.4}
+ main{margin:2.5vh auto;gap:12px}
+}
+@media(max-width:370px){header,nav{gap:8px;font-size:12px}small{font-size:12px}article,body[data-view=essay] article{font-size:13px}h1{font-size:23px}main{margin:9px auto;gap:8px}}
+body[data-view=guide] main,body:not([data-view=guide]) .guide{display:none}
+.guide{max-width:680px;margin:clamp(18px,5vh,56px) auto;font-size:17px;line-height:1.5;color:#363636}
+.guide h1,.guide h2{color:#171717}
+.guide h2{font-size:20px;letter-spacing:-.03em;margin:1.2em 0 .4em}
+.guide p{margin:.75em 0}
+.guide figure{margin:1.2em 0;padding:1em 0;border-block:1px solid #ddd}
+.flow{display:flex;justify-content:space-around;align-items:center;text-align:center;font-size:15px}
+.flow strong{display:block;font-size:16px}
+.flow svg{display:block;margin:0 auto 7px;width:34px;height:34px;stroke:#252525;stroke-width:1.6;fill:none;stroke-linejoin:round;stroke-linecap:round}
+.flow i{font:24px Arial;color:#888}
+.guide button,dialog button{font:inherit;color:#222;background:none;border:0;text-decoration:underline;text-decoration-color:#aaa;text-underline-offset:4px;cursor:pointer;padding:0}
+.example{background:#f6f6f6;border-radius:6px;padding:16px 20px;margin:14px 0;font-size:15px}
+.example small{float:right;font-size:12px}
+.example code{font-size:.94em;font-weight:bold}
+.example output{display:block;margin:10px 0 6px}
+.example button{font-size:14px}
+.bar{display:grid;grid-template-columns:75px 1fr 38px;align-items:center;gap:10px;font-size:13px}
+.bar b{height:8px;background:#333;border-radius:2px}
+.bar:first-child b{background:#aaa}
+.guide footer{margin-top:1.5em;flex-wrap:wrap}
+dialog{width:min(850px,92vw);border:0;padding:16px;border-radius:8px}
+dialog::backdrop{background:#0009}
+dialog button{display:block;margin:0 0 10px auto}
+@media(max-height:800px){
+ .guide{margin:2vh auto;font-size:16px}
+ .guide h2,.guide figure,.guide p,.guide footer{margin-block:.65em}
+ .guide figure{padding:.7em 0}
+}
+@media(max-width:600px){
+ header{flex-wrap:wrap;gap:6px;padding:10px 0}
+ nav{justify-content:space-between;width:100%}
+ .guide{font-size:15px;line-height:1.4}
+ .guide h1{font-size:25px}
+ .flow,.flow strong{font-size:12px}
+ .flow i{font-size:16px}
+ .example{font-size:14px;padding:12px}
+ .example small{display:block;float:none}
+ .guide footer{gap:12px;font-size:12px}
+}
+.guide{margin:clamp(28px,5vw,64px) auto 60px;font:18px/1.65 Georgia,serif;color:#292929}
+.guide h1,.guide h2,.guide small,.guide figure,.guide footer,.example,.guide code{font-family:"Segoe UI",Arial,sans-serif}
+.guide h1{font-size:clamp(30px,4vw,42px);margin:10px 0 24px}
+.guide h2{font-size:24px;line-height:1.25;margin:1.65em 0 .6em}
+.guide p{margin:1em 0}
+.guide figure{margin:26px 0;padding:24px 0}
+.guide footer{border-top:1px solid #ddd;padding-top:18px}
+.taps{text-align:center;font-size:15px}
+.person:not([hidden]),.totals{display:flex;align-items:center;justify-content:center;gap:24px}
+.person strong{width:55px;text-align:left}
+.dots{width:160px;letter-spacing:4px;text-align:left;font-size:20px}
+.totals{margin:12px 0;font-size:17px}
+.totals b{font-size:24px}
+.example{margin:24px 0;padding:20px}
+@media(max-width:600px){
+ .guide{font-size:17px;line-height:1.55}
+ .guide h2{font-size:21px}
+ .guide figure{padding:18px 0}
+ .flow>div{flex:1}
+ .flow{align-items:flex-start}
+ .example{padding:14px}
+}
+.talk{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:6px;margin:20px 0 4px;background:#111}
+.route{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:10px;align-items:center;text-align:center;font-size:14px;line-height:1.4}
+.route+.route{margin-top:12px}
+.route b{padding:14px 4px;background:#f4f4f4;border-radius:6px}
+.route i{font-style:normal;color:#777}
+.guide figcaption{font-size:14px;color:#666;margin-top:16px;text-align:center}
+.guide .product{border:0;padding:0}
+.guide .launch{margin:18px auto}
+.follow video{height:auto;aspect-ratio:37/24}
+.setup video{height:auto;aspect-ratio:20/19}
+.dau video{height:auto;aspect-ratio:10/9}
+.launch video{height:auto;aspect-ratio:8/5}
+
+@media(max-width:500px){.route{font-size:12px;gap:4px}}
+</style>
+<header>
+<a href="../index.html">← Aaryan Biradar</a>
+<nav aria-label="Compare prototypes">
+<a href="#video">A · Video</a><a href="#essay">B · Essay</a><a href="#split">C · Split</a><a href="#guide">D · Guide</a>
+</nav>
+</header>
+<main>
+<section><small>Amplitude &nbsp; / &nbsp; Summer 2026</small>
+<h1>Bringing Amplitude to Discord</h1></section>
+<video controls playsinline loop aria-label="My Amplitude internship recap"></video>
+<article>
+<p>“How many people tried our new feature this week?” I wanted teams to get an answer right where they asked the question, in Discord.</p>
+<p>During my internship, I built an integration that turns a message into a query for Amplitude and posts the answer back in the channel. It handled over 10,000 questions a week.</p>
+</article>
+<footer><a href="https://amplitude.com/blog/analytics-in-discord">Amplitude blog ↗</a><a href="https://youtu.be/VC4pSaGLjOs">Login redesign ↗</a></footer>
+</main>
+<div class="guide">
+<small>Amplitude &nbsp; / &nbsp; Summer 2026</small>
+<h1>Building Amplitude for Discord</h1>
+<p>I built a Discord integration that lets teams ask questions about their product and get a chart back without leaving the channel.</p>
+<figure class="product launch">
+<video src="discord-demo.mp4" width="1680" height="1050" preload="metadata" muted loop playsinline controls aria-label="Asking /amplitude about onboarding conversion and getting a funnel chart in Discord"></video>
+</figure>
+<p>Did conversion drop? The bot found that 70.1% of people who started onboarding sent their first message, right around the previous rate. It also flagged that the experiment was still too small to call a winner.</p>
+<h2>Why Discord?</h2>
+<p>Before any of us had a work email or access to Slack, the Amplitude interns already had a Discord server.</p>
+<p>A friend at a startup was using Discord with his team, too. When he told me they were thinking of switching analytics tools, Amplitude didn’t even make their shortlist. I’d used both Amplitude and PostHog on my own projects, so that stuck with me.</p>
+<p>Amplitude already worked in Slack and Teams. I pitched building the Discord integration and spent my internship turning one slash command into a way to ask questions, compare trends and share charts right where the conversation started.</p>
+<h2 id="daily-active-users">Asking a follow-up</h2>
+<p>In <a href="amplitude-talk.mp4#t=244" data-talk="244">my intern presentation</a>, I asked how daily active users (DAU) were trending. The number dropped from 24,704 on Friday to 5,519 on Saturday.</p>
+<figure class="product dau">
+<video src="dau-demo.mp4" width="800" height="720" preload="metadata" muted loop playsinline controls aria-label="Discord daily active users, the Ask button and a week-over-week comparison chart"></video>
+</figure>
+<p>Were weekdays slowing down too? I clicked <b>Ask</b> to compare Thursday and Friday with the same days a week earlier. The bot replied in the thread with a chart. Thursday was up 0.1% and Friday was down 1.9%.</p>
+<p id="follow-up">I could also ask my own question. In <a href="https://amplitude.com/blog/analytics-in-discord">my launch demo</a>, I pasted the onboarding chart link into <code>/amplitude</code> and asked where people were dropping off. The bot broke down the funnel by plan and country.</p>
+<figure class="product follow">
+<video src="follow-up.mp4" width="1480" height="960" preload="metadata" muted loop playsinline controls aria-label="Asking Amplitude about onboarding drop-off in Discord and viewing charts by plan and country"></video>
+</figure>
+<h2>Who’s asking?</h2>
+<p>The tricky part was that everyone in a Discord channel can see the same bot, but they don’t necessarily have access to the same data. I had to separate two things.</p>
+<figure>
+<div class="route"><b>Server admin</b><i>→</i><span>Adds the bot</span><i>→</i><b>Server gets the command</b></div>
+<div class="route"><b>Each person</b><i>→</i><span>Links accounts</span><i>→</i><b>Personal data permissions</b></div>
+<figcaption>Installing the bot is a server decision. Access to data is individual.</figcaption>
+</figure>
+<figure class="product setup">
+<video src="discord-setup.mp4" width="800" height="760" preload="metadata" muted loop playsinline controls aria-label="Connecting my Discord account to Amplitude, choosing a server and authorizing the bot"></video>
+</figure>
+<p>In Amplitude’s Connected Apps settings, I connected my Discord account. Discord asked me to approve the connection through OAuth. That gives the integration a way to match my Discord identity to my Amplitude account without asking me for a password in chat.</p>
+<p>When I run a query, Amplitude uses my permissions. Once the answer appears in the thread, anyone who can read that channel can see it. That distinction matters when choosing where to ask.</p>
+<h2>From a command to a chart</h2>
+<p>Amplitude already had Global Agent, which can answer questions about product data. My job was to connect it to Discord and make the result useful inside a conversation.</p>
+<figure>
+<div class="route"><b>Discord<br> /amplitude</b><i>→</i><span>Match the asker’s account</span><i>→</i><b>Global Agent</b></div>
+<div class="route"><b>Discord thread</b><i>←</i><span>Format the reply</span><i>←</i><b>Analysis and charts</b></div>
+<figcaption>Follow the question across the top and the answer back along the bottom.</figcaption>
+</figure>
+<p>For the daily active users question, the agent needed a count of distinct users for each day. If I opened the app five times on Thursday, I’d still count once. If I came back Friday, I’d count once again in Friday’s total.</p>
+<p>The integration puts the answer in a thread so the channel stays readable. It includes a short explanation, chart links and suggested questions. A fresh <code>/amplitude</code> command starts from scratch, so the suggested questions spell out what to compare.</p>
+<h2>Showing it to people</h2>
+<p>I went into my first customer call excited to show off the bot. I quickly learned I was supposed to spend a lot more time listening. I also wrote the setup guide and launch post, and recorded a walkthrough so teams could try it themselves.</p>
+<h2>My intern presentation</h2>
+<video class="talk" id="presentation" controls playsinline preload="metadata" aria-label="Amplitude Intern Presentation by Aaryan Biradar" src="amplitude-talk.mp4"></video>
+<small><button type="button" data-talk="185">Jump to the demo (3:05)</button></small>
+<footer><button id="watch">Watch my recap</button>
+<a href="https://amplitude.com/blog/analytics-in-discord">My launch post ↗</a>
+<a href="https://amplitude.com/docs/analytics/integrate-discord">Discord setup guide ↗</a>
+<a href="https://amplitude.com/docs/amplitude-ai/slack-teams">Global Agent docs ↗</a>
+<a href="https://www.amplitude.com/releases/amplitude-global-agent-in-discord">Release notes ↗</a></footer>
+</div>
+<dialog aria-label="Internship recap"><button>Close ×</button></dialog>
+<script>
+const video=document.querySelector('main video')
+const talk=document.querySelector('.talk')
+for(const link of document.querySelectorAll('[data-talk]')){
+ link.onclick=event=>{
+  event.preventDefault()
+  talk.scrollIntoView({block:'center'})
+  talk.currentTime=Number(link.dataset.talk)
+  talk.play().catch(()=>talk.focus())
+ }
+}
+const demos=document.querySelectorAll('.product video')
+// Start once per visit, even if the reader scrolls back and forth around halfway.
+const inView=new WeakSet()
+const playback=new IntersectionObserver(entries=>{
+ for(const {target:demo,intersectionRatio} of entries){
+  if(intersectionRatio===0){
+   demo.pause()
+   inView.delete(demo)
+  }else if(intersectionRatio>=0.5 && !inView.has(demo)){
+   inView.add(demo)
+   demo.currentTime=0
+   demo.play().catch(()=>{})
+  }
+ }
+},{threshold:[0,0.5]})
+for(const demo of demos)playback.observe(demo)
+const modal=document.querySelector('dialog')
+document.querySelector('#watch').onclick=()=>{
+ talk.pause()
+ modal.append(video)
+ modal.showModal()
+ video.muted=false
+ video.play().catch(()=>{})
+}
+modal.querySelector('button').onclick=()=>modal.close()
+modal.onclose=()=>{
+ video.pause()
+ document.querySelector('main').append(video)
+}
+function layout(){
+ const view=['video','essay','split'].includes(location.hash.slice(1))?location.hash.slice(1):'guide'
+ document.body.dataset.view=view
+
+ if(view!=='guide')talk.pause()
+ if(view==='guide')video.pause()
+ else if(video.src&&autoplay)video.play().catch(()=>{video.muted=true;video.play().catch(()=>{})})
+ for(const a of document.querySelectorAll('nav a')){
+  if(a.hash==='#'+view)a.setAttribute('aria-current','page')
+  else a.removeAttribute('aria-current')
+ }
+}
+addEventListener('hashchange',layout)
+const autoplay=!matchMedia('(prefers-reduced-motion: reduce)').matches
+video.src='../videos/recap.mp4#t=6'
+layout()
+</script>
+</html>
+

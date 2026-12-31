@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quick, Draw! · Aaryan Biradar</title>
+<link rel="stylesheet" href="project.css">
+<header><a href="../index.html#quick-draw">← Aaryan Biradar</a><span>Quick, Draw!</span></header>
+<main class="guide">
+<small>Quick, Draw! &nbsp; / &nbsp; Computer vision</small>
+<h1>Two neural networks, one doodle</h1>
+
+<p>You have 20 seconds to draw a dog. Do you start with the ears, the nose, or the whole outline? After every stroke, two neural networks get the same tiny picture and update their guesses.</p>
+<figure class="product">
+<video src="sketch-demo.mp4" width="1440" style="aspect-ratio:16/9" poster="sketch-thumb.png" preload="metadata" muted loop playsinline controls aria-label="Drawing a camera in Sketchy Ahh AI as the CNN and MLP update their guesses"></video>
+<figcaption>Both models guessed “pillow” first. Adding the lens got them both to “camera.” I sped up the outline in this recording.</figcaption>
+</figure>
+<p><a href="https://boehseph.github.io/sketchy-ahh-ai/">Play Sketchy Ahh AI</a> for six rounds. If either model gets the word right with at least 70% confidence, the round ends early. At the end, click a drawing to see each model’s top three guesses.</p>
+<p>Try drawing below. The square on the right shows how much of your sketch survives the trip down to 28 × 28 pixels.</p>
+<figure>
+<div class="sketch"><div><canvas id="pad" width="560" height="560" aria-label="Draw here with a finger or mouse"></canvas>Your sketch</div>→<div><canvas id="pixels" width="28" height="28" aria-label="Pixel preview of your sketch"></canvas>28 × 28 preview</div></div>
+<figcaption><button id="clear">Clear sketch</button> · Illustration only. Play the game for live guesses.</figcaption>
+</figure>
+<h2>The same weights, very different guesses</h2>
+<p>We trained our models on tiny pictures from Google’s Quick, Draw! dataset. When we started drawing in the browser, the site shrank our sketches differently. At this size, changing the thickness of a line by a single pixel can change the shape of an ear.</p>
+<p>My teammate rebuilt the game to run both models in the browser and fixed the resizing. On a separate check with 1,005 sketches, the CNN went from 48% correct to 84%. The other network went from 50% to 80%. We hadn’t retrained either one.</p>
+<h2>Two ways to see an ear</h2>
+<p>The fully connected network, or MLP, gets a list of 784 brightness values. Each position in that list corresponds to a particular spot in the drawing.</p>
+<p>The convolutional neural network, or CNN, keeps the grid. It slides small filters across the image. A filter that picks up a pointed ear on the left can pick up the same shape on the right. I wanted to see how much that would help with drawings by different people.</p>
+<h2>Which one guessed right more often?</h2>
+<p>We compared 54 training configurations, then gave the best version of each network the same 670,000 unseen drawings across 67 categories. Here’s how often the first guess was right.</p>
+<figure>
+<div class="scores"><strong>CNN</strong><div><b style="width:83.65%"></b></div>83.65%<strong>MLP</strong><div><b style="width:78.98%;background:#888"></b></div>78.98%</div>
+<figcaption>Accuracy on the Quick, Draw! test set. The CNN got 31,291 more drawings right.</figcaption>
+</figure>
+<p>The CNN led in 64 of the 67 categories. The three exceptions were candles, donuts and hammers. Both models had the most trouble with dogs. Even the CNN recognised just 50.79% of them, compared with 94.25% for headphones.</p>
+<p>That’s the part I’d want to test with people playing our game. Would a few extra seconds help more with a dog than with headphones? The test set gives us finished drawings, so it can’t answer that one.</p>
+<script src="sketch.js"></script>
+
+<footer><a href="https://github.com/boehseph/sketchy-ahh-ai">Game source</a><a href="https://quickdraw.withgoogle.com/data">Google Quick, Draw! dataset</a><a href="../index.html#quick-draw">All projects</a></footer>
+</main>
+<script src="playback.js"></script>
+</html>

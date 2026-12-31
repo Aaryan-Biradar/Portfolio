@@ -1,0 +1,42 @@
+
+*{box-sizing:border-box}
+body{margin:auto;width:91%;max-width:1280px;color:#181818;font:16px/1.5 "Segoe UI",Arial,sans-serif}
+header,nav,footer{display:flex;align-items:center;gap:20px;font-size:14px}
+header{justify-content:space-between;padding:3vh 0;border-bottom:1px solid #ddd}
+a{color:inherit;text-underline-offset:4px;text-decoration-color:#aaa}
+a:hover,a[aria-current]{text-decoration-color:currentColor;color:#111}
+h1{font-size:clamp(27px,4.4vh,42px);line-height:1.12;letter-spacing:-.045em;margin:5px 0 0}
+small{color:#666;font-size:14px}
+.guide{max-width:680px;margin:clamp(18px,5vh,56px) auto;font-size:17px;line-height:1.5;color:#363636}
+.guide h1,.guide h2{color:#171717}
+.guide h2{font-size:20px;letter-spacing:-.03em;margin:1.2em 0 .4em}
+.guide p{margin:.75em 0}
+.guide figure{margin:1.2em 0;padding:1em 0;border-block:1px solid #ddd}
+.flow{display:flex;justify-content:space-around;align-items:center;text-align:center;font-size:15px}
+.flow strong{display:block;font-size:16px}
+.flow svg{display:block;margin:0 auto 7px;width:34px;height:34px;stroke:#252525;stroke-width:1.6;fill:none;stroke-linejoin:round;stroke-linecap:round}
+.flow i{font:24px Arial;color:#888}
+.guide{margin:clamp(28px,5vw,64px) auto 60px;font:18px/1.65 Georgia,serif;color:#292929}
+.guide h1,.guide h2,.guide small,.guide figure,.guide footer,.example,.guide code{font-family:"Segoe UI",Arial,sans-serif}
+.guide h1{font-size:clamp(30px,4vw,42px);margin:10px 0 24px}
+.guide h2{font-size:24px;line-height:1.25;margin:1.65em 0 .6em}
+.guide p{margin:1em 0}
+.guide figure{margin:26px 0;padding:24px 0}
+.guide footer{border-top:1px solid #ddd;padding-top:18px}
+
+.guide .product{padding:0;border:none;margin:20px 0}
+video{width:100%;display:block;border-radius:6px;background:#111}
+figcaption{color:#666;font-size:14px;line-height:1.45;margin-top:10px}
+.flow span{flex:1;line-height:1.45;color:#666}
+.flow strong{color:#181818}
+footer{flex-wrap:wrap}
+header span{color:#666}
+.sketch{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:14px;text-align:center;font-size:14px}
+canvas{display:block;width:100%;border:1px solid #ccc;border-radius:5px;margin-bottom:6px}
+#pad{touch-action:none;cursor:crosshair}
+#pixels{image-rendering:pixelated;background:#171717}
+button{background:white;border:0;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:5px;font:inherit;color:#333}
+.scores{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;font-size:14px;font-variant-numeric:tabular-nums}
+.scores b{display:block;height:10px;background:#222}
+.scores div{background:#eee}
+@media(max-width:600px){.guide{font-size:17px;line-height:1.55}.guide h2{font-size:21px}.flow strong,.flow span{font-size:12px}.flow i{font-size:14px}.sketch{gap:6px}footer{gap:12px}}

@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Aaryan Biradar · Selected work</title>
+<style>
+*{box-sizing:border-box}
+body{margin:auto;width:91%;max-width:min(1440px,205dvh);color:#181818;font:16px/1.4 "Segoe UI",Arial,sans-serif;padding:5dvh 0}
+h1,h2,h3,p{margin:0}
+h1{font:650 30px/1.15 "Segoe UI",Arial,sans-serif;letter-spacing:-1.3px}
+header,nav,.entry,button,.row,.row span{display:flex;align-items:center}
+header,.entry,.row{justify-content:space-between}
+header{align-items:baseline;padding-bottom:3.5dvh;border-bottom:1px solid #d8d8d8;margin-bottom:3dvh;gap:12px}
+p,em{color:#606060}
+
+a,button{color:inherit;font:inherit}
+a{text-underline-offset:4px;text-decoration-color:#aaa}
+a:hover{text-decoration-color:#111}
+nav{gap:22px;font-size:15px}
+
+
+main{display:grid;grid-template-columns:38fr 57fr;gap:5%}
+#left,#preview{min-width:0}
+
+aside{display:grid;gap:3.3dvh}
+.entry{gap:8px}
+.entry a{font-size:14px;white-space:nowrap}
+a:after{content:' ↗';font-size:.88em;display:inline-block;margin-left:3px}
+@media(max-width:460px){nav{gap:6px;font-size:13px}.entry a{font-size:12px}}
+@media(max-height:720px) and (orientation:portrait){aside{gap:1.45dvh}}
+@media(max-height:480px){aside{gap:1.2dvh}}
+button{cursor:pointer;background:none;border:0;padding:0;gap:16px;text-align:left}
+.media{position:relative;aspect-ratio:16/9;border-radius:6px;overflow:hidden;background:#111}
+video,img,svg{position:absolute;width:100%;height:100%;object-fit:cover}
+
+.thumb{width:min(8vw,14dvh);flex:none}
+.thumb small{display:none}
+[aria-pressed=true] .thumb{outline:2px solid #222;outline-offset:3px;filter:none}
+
+b{font-size:clamp(16px,1.35vw,20px);letter-spacing:-.04em;font-weight:600}
+em{display:block;font-style:normal;font-size:14px;margin-top:3px}
+
+
+
+.caption{margin-top:14px}
+
+.row span{gap:15px;font-size:14px;white-space:nowrap}
+
+.caption p{font-size:15px;margin-top:5px}
+
+small{position:absolute;bottom:12px;left:12px}
+path{stroke-dasharray:1;animation:draw 5s infinite}@keyframes draw{0%{stroke-dashoffset:1}65%,100%{stroke-dashoffset:0}}
+.scan{animation:scan 3s infinite alternate}@keyframes scan{to{transform:translateY(150px)}}.paused *{animation-play-state:paused}
+@media(max-height:700px),(max-width:1050px){
+body{padding:3dvh 0;width:94%}header{margin-bottom:3dvh;padding-bottom:2.5dvh}aside{gap:2.4dvh}main{gap:3%;grid-template-columns:42fr 55fr}button{gap:10px}em,.entry a{font-size:13px}nav{gap:14px}.row span{gap:9px}}
+@media(max-width:800px) and (orientation:portrait){
+body{width:90%;max-width:54dvh;padding:2dvh 0}
+header{display:block;margin-bottom:1.6dvh;padding-bottom:1.6dvh}
+h1{font-size:26px}
+nav{justify-content:space-between;font-size:14px;margin-top:9px}
+
+main{display:flex;flex-direction:column;gap:1.7dvh}
+#preview{order:-1}
+.caption{margin-top:5px}
+.row span{font-size:12px;gap:8px}
+aside{gap:2dvh}.thumb{width:9dvh}b{font-size:15px}em{margin:0;font-size:12px}
+
+}
+@media(max-height:570px){body{max-width:none}main{grid-template-columns:46fr 51fr}#preview{max-width:104dvh}h1{font-size:23px}nav{font-size:13px}.entry button{line-height:1.15}b{font-size:14px}em{font-size:12px}.caption{margin-top:4px}}
+video{object-fit:contain}
+@media(min-width:801px),(orientation:landscape){
+ main{row-gap:2dvh;grid-template-columns:minmax(0,38fr) minmax(0,57fr)}
+ #left,#preview,article{display:contents}
+ 
+ aside{grid-area:1/1;display:flex;flex-direction:column;gap:8px}
+ main:before{content:"";grid-area:1/2;aspect-ratio:16/9;width:100%;align-self:start}
+ article>.media{grid-area:1/2;aspect-ratio:auto;min-height:0}
+ .entry{flex:1}
+ .entry button{align-self:stretch}
+ .thumb{width:min(10.4vw,166px,19dvh);min-height:min(4.8vw,77px,8.4dvh);align-self:stretch;aspect-ratio:auto}
+ .caption{margin:0}
+ .caption{grid-area:2/2}
+ 
+ .caption{align-self:first baseline}
+ 
+ button{line-height:1.22;gap:1vw}
+}
+@media(max-width:1150px),(max-height:660px){
+ main{grid-template-columns:minmax(0,43fr) minmax(0,54fr)}
+ b{font-size:15px}em{font-size:12px;margin-top:1px}
+}
+@media(max-width:800px) and (orientation:portrait){
+ aside{gap:.8dvh}.thumb{width:9.5dvh}button{line-height:1.18}
+ .row span{font-size:11px}
+}
+@media(max-height:570px){aside{gap:4px}button{gap:6px}b{font-size:13px}em,.entry a{font-size:11px}}
+@media(max-width:800px) and (orientation:portrait) and (max-height:760px){
+ body{padding:1dvh 0;max-width:49dvh}
+ button{line-height:1.1}aside{gap:4px}
+}
+@media(max-height:570px){nav{margin-top:2px}header{margin-bottom:6px;padding-bottom:6px}}
+.row .pager{gap:5px;font-variant-numeric:tabular-nums;color:#555}
+.pager button{justify-content:center;width:30px;height:30px;font:20px/1 Arial;color:#222}
+.pager button:hover,.pager button:focus-visible{background:#eee;border-radius:50%}
+aside button:hover b{text-decoration:underline;text-underline-offset:3px}
+@media(max-width:390px){.row .pager{gap:2px}.pager button{width:24px}}
+.about{grid-area:2/1}
+.about h2{font-size:16px;line-height:30px;letter-spacing:-.03em}
+.about p,.caption p{margin-top:5px;font-size:15px;line-height:1.45;text-wrap:pretty}
+@media(max-height:700px),(max-width:1100px){
+ .about p,.caption p{font-size:14px;line-height:1.35}
+}
+@media(max-width:800px) and (orientation:portrait),(max-height:520px){
+ .detail{display:none}
+ .about p,.caption p{font-size:13px;line-height:1.25;margin:0}
+ .about{margin-top:1dvh}
+ .about h2{font-size:14px;line-height:22px}
+}
+@media(max-width:800px) and (orientation:portrait) and (max-height:810px){
+ em{display:none} .thumb{width:8.4dvh}
+}
+@media(max-height:520px) and (orientation:landscape){
+ body{padding:1dvh 0}main{row-gap:4px}
+}
+</style><header><h1>Aaryan Biradar</h1>
+<nav><a href="https://github.com/Aaryan-Biradar">GitHub</a><a href="mailto:aaryan.biradar@outlook.com">Email</a><a href="Aaryan_Biradar_Resume_ML.pdf" target="_blank" rel="noopener">Resume</a></nav></header>
+
+<main><div id="left"><aside aria-label="Choose a project"></aside><section class="about"><h2>About me</h2><p>I’m into machine learning, especially computer vision. I like cooking, love sushi, and I’m always up for a game of <a href="https://en.wikipedia.org/wiki/Hanabi_(card_game)" target="_blank" rel="noopener">Hanabi</a>.</p></section></div><div id=preview></div></main>
+<script>
+const projects=[
+['CADEX','Hack the North winner','I co-built CADEX to turn photos and a few measurements into editable 3D models.<span class="detail"> It writes CadQuery code, checks the geometry, and tries again if the shape doesn’t work. We won at Hack the North.</span>','https://youtu.be/ib4n04WRrVw',"cadex.mp4",5],
+['Quick, Draw!','Computer vision','You get 20 seconds to draw while two neural networks race to guess your sketch.<span class="detail"> Watch what happens when I add the lens. Both models go from guessing “pillow” to recognising a camera.</span>','https://boehseph.github.io/sketchy-ahh-ai/','posts/sketch-demo.mp4',0],
+['Amplitude','Intern recap','I built Amplitude’s Discord integration so teams can ask about product usage right in chat.<span class="detail"> Ask “How many people tried our new feature this week?” and get the answer in the same channel. It handled over 10,000 queries a week.</span>','https://amplitude.com/blog/analytics-in-discord','recap.mp4',6],
+['cuThere','cuThere demo','I co-built cuThere so students can find campus events without following 120+ clubs on Instagram.<span class="detail"> A vision model reads over 200 flyers a week and pulls out event details. More than 1,000 students use it to search events and add them to their calendars.</span>','https://cuthere.app','campus.mp4',0],
+['Tonybot','Hiwonder demo','I’m testing how well AI models can predict a humanoid robot’s next move.<span class="detail"> If the robot reaches for a block, will it pick it up or knock it over? I compare each prediction with what happens in a simulation or on the robot itself.</span>','https://www.youtube.com/watch?v=gru6s0TvfqI&t=222s','tonybot.mp4',222]]
+const posts=['cadex','quick-draw','amplitude','cuthere','tonybot'].map(slug=>'posts/'+slug+'.html')
+const sources=['YouTube','Play game','Amplitude blog','Website','YouTube']
+const extras=[
+ ['Devpost','https://devpost.com/software/cadex'],
+ ['GitHub','https://github.com/boehseph/sketchy-ahh-ai'],
+ ['Project #2','https://youtu.be/VC4pSaGLjOs'],
+ ['GitHub','https://github.com/Aaryan-Biradar/cuThere']
+]
+const videos='videos/'
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
+document.body.classList.toggle('paused',reduced)
+const order=[2,4,1,3,0]
+let current=2,muted=false
+async function playback(v){
+ if(!v||reduced)return
+ v.muted=muted
+ v.onvolumechange=()=>{if(v.isConnected)muted=v.muted}
+ try{await v.play()}catch(err){
+  if(!v.isConnected||err.name!=='NotAllowedError')return
+  v.onvolumechange=null
+  v.muted=true
+  try{await v.play()}catch{/* Native controls remain available. */}
+  v.onvolumechange=()=>{if(v.isConnected)muted=v.muted}
+ }
+}
+function card(i){
+let [title,tag,desc,url,file,start]=projects[i]
+const links=[[sources[i],url],extras[i]].filter(Boolean).map(([label,href])=>`<a target="_blank" rel="noopener" href="${href}">${label}</a>`).join('')
+const media=`<video playsinline loop controls aria-label="${tag}" src="${i===1?file:(i===4?'':videos)+encodeURIComponent(file)}#t=${start}"></video>`
+return `<article><div class="media">${media}</div><div class="caption"><div class="row"><span>${links}</span><span class="pager"><button aria-label="Previous project" data-step="-1">←</button><output aria-label="Project position">${order.indexOf(i)+1} / ${order.length}</output><button aria-label="Next project" data-step="1">→</button></span></div><p>${desc}</p></div></article>`
+}
+
+const notes=['Build editable CAD from photos','Two AIs race to name your sketch in 20 seconds','Query app usage in Discord','Turn club Instagram posts into a campus calendar','Test whether AI can predict a robot’s next move']
+const list=document.querySelector('aside'),preview=document.querySelector('#preview')
+function thumbnail(i){
+ if(i===4)return '<span class="media thumb"><img alt="" src="tonybot.jpg"></span>'
+ if(i===3)return `<span class="media thumb"><img alt="" src="heroimage.png"></span>`
+ if(i===0||i===2)return '<span class="media thumb"><img alt="" src="'+(i?'Aa0.4':'CA0.1')+'.jpg"></span>'
+ return '<span class="media thumb"><img alt="" src="posts/sketch-thumb.png"></span>'
+}
+preview.addEventListener('click',event=>{
+ const button=event.target.closest('[data-step]')
+ if(!button)return
+ const step=Number(button.dataset.step)
+ choose(order[(order.indexOf(current)+step+order.length)%order.length])
+ preview.querySelector(`[data-step="${step}"]`).focus({preventScroll:true})
+})
+function choose(i){
+ current=i
+ Array.from(list.children).forEach((b,j)=>b.querySelector('button').setAttribute('aria-pressed',order[j]===current))
+ preview.innerHTML=card(current)
+ const video=preview.querySelector('video')
+ if(i===4){
+  video.loop=false
+  video.onended=()=>{video.currentTime=projects[i][5];playback(video)}
+ }
+ playback(video)
+}
+list.innerHTML=order.map(i=>projects[i]).map(([name],position)=>`<div class="entry"><button>${thumbnail(order[position])}<span><b>${name}</b><em>${notes[order[position]]}</em></span></button><a aria-label="Read more about ${name}" href="${posts[order[position]]}">Read more</a></div>`).join('')
+ list.querySelectorAll('button').forEach((b,position)=>{
+ const i=order[position]
+ b.onclick=()=>{if(i!==current)choose(i);else{const v=preview.querySelector('video');if(v&&v.muted&&!muted)v.muted=false}}
+ })
+ const linkedProject=posts.indexOf('posts/'+location.hash.slice(1)+'.html')
+ choose(linkedProject<0?order[0]:linkedProject)
+</script></html>
