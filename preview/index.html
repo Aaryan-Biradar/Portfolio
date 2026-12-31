@@ -164,11 +164,12 @@ return `<article><div class="media">${media}</div><div class="caption"><div clas
 
 const notes=['Build editable CAD from photos','Two AIs race to name your sketch in 20 seconds','Query app usage in Discord','Turn club Instagram posts into a campus calendar','Test whether AI can predict a robot’s next move']
 const list=document.querySelector('aside'),preview=document.querySelector('#preview')
-const picks=new URLSearchParams(location.search).get('thumbs')||'aaaaa'
+const picks=new URLSearchParams(location.search).get('thumbs')
+const approvedThumbs=['approved-amplitude.jpg','a1.jpg','approved-quick-draw.jpg','approved-cuthere.jpg','approved-cadex.jpg']
 function thumbnail(i){
  const id=order.indexOf(i)
- const option=/^[abc]{5}$/.test(picks)?picks[id]:'a'
- return `<span class="media thumb"><img alt="" src="thumbs/${option}${id}.jpg"></span>`
+ const file=/^[abc]{5}$/.test(picks||'')?picks[id]+id+'.jpg':approvedThumbs[id]
+ return `<span class="media thumb"><img alt="" src="thumbs/${file}"></span>`
 }
 preview.addEventListener('click',event=>{
  const button=event.target.closest('[data-step]')
