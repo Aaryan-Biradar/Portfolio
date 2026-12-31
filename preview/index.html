@@ -22,7 +22,6 @@ main{display:grid;grid-template-columns:38fr 57fr;gap:5%}
 aside{display:grid;gap:3.3dvh}
 .entry{gap:8px}
 .entry a{font-size:14px;white-space:nowrap}
-a:after{content:' ↗';font-size:.88em;display:inline-block;margin-left:3px}
 @media(max-width:460px){nav{gap:6px;font-size:13px}.entry a{font-size:12px}}
 @media(max-height:720px) and (orientation:portrait){aside{gap:1.45dvh}}
 @media(max-height:480px){aside{gap:1.2dvh}}
@@ -101,7 +100,8 @@ video{object-fit:contain}
 .pager button:hover,.pager button:focus-visible{background:#eee;border-radius:50%}
 aside button:hover b{text-decoration:underline;text-underline-offset:3px}
 @media(max-width:390px){.row .pager{gap:2px}.pager button{width:24px}}
-.about{grid-area:2/1}
+.about{grid-area:2/1;position:relative}
+.about::before{content:"";position:absolute;inset:-.75dvh 0 auto;border-top:1px solid #d8d8d8}
 .about h2{font-size:16px;line-height:30px;letter-spacing:-.03em}
 .about p,.caption p{margin-top:5px;font-size:15px;line-height:1.45;text-wrap:pretty}
 @media(max-height:700px),(max-width:1100px){
@@ -110,7 +110,7 @@ aside button:hover b{text-decoration:underline;text-underline-offset:3px}
 @media(max-width:800px) and (orientation:portrait),(max-height:520px){
  .detail{display:none}
  .about p,.caption p{font-size:13px;line-height:1.25;margin:0}
- .about{margin-top:1dvh}
+ .about{margin-top:1.8dvh}
  .about h2{font-size:14px;line-height:22px}
 }
 @media(max-width:800px) and (orientation:portrait) and (max-height:810px){
@@ -164,11 +164,11 @@ return `<article><div class="media">${media}</div><div class="caption"><div clas
 
 const notes=['Build editable CAD from photos','Two AIs race to name your sketch in 20 seconds','Query app usage in Discord','Turn club Instagram posts into a campus calendar','Test whether AI can predict a robot’s next move']
 const list=document.querySelector('aside'),preview=document.querySelector('#preview')
+const picks=new URLSearchParams(location.search).get('thumbs')||'aaaaa'
 function thumbnail(i){
- if(i===4)return '<span class="media thumb"><img alt="" src="tonybot.jpg"></span>'
- if(i===3)return `<span class="media thumb"><img alt="" src="heroimage.png"></span>`
- if(i===0||i===2)return '<span class="media thumb"><img alt="" src="'+(i?'Aa0.4':'CA0.1')+'.jpg"></span>'
- return '<span class="media thumb"><img alt="" src="posts/sketch-thumb.png"></span>'
+ const id=order.indexOf(i)
+ const option=/^[abc]{5}$/.test(picks)?picks[id]:'a'
+ return `<span class="media thumb"><img alt="" src="thumbs/${option}${id}.jpg"></span>`
 }
 preview.addEventListener('click',event=>{
  const button=event.target.closest('[data-step]')
