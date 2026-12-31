@@ -1,448 +1,225 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Aaryan Biradar · Selected work</title><base href="/preview/"><link rel="canonical" href="https://aaryanbiradar.tech/">
+<style>
+*{box-sizing:border-box}
+body{margin:auto;width:91%;max-width:min(1440px,205dvh);color:#181818;font:16px/1.4 "Segoe UI",Arial,sans-serif;padding:5dvh 0}
+h1,h2,h3,p{margin:0}
+h1{font:650 30px/1.15 "Segoe UI",Arial,sans-serif;letter-spacing:-1.3px}
+header,nav,.entry,button,.row,.row span{display:flex;align-items:center}
+header,.entry,.row{justify-content:space-between}
+header{align-items:baseline;padding-bottom:3.5dvh;border-bottom:1px solid #d8d8d8;margin-bottom:3dvh;gap:12px}
+p,em{color:#606060}
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="mediaqueries.css">
-    <title>Aaryan Biradar</title>
-</head>
+a,button{color:inherit;font:inherit}
+a{text-underline-offset:4px;text-decoration-color:#aaa}
+a:hover{text-decoration-color:#111}
+nav{gap:22px;font-size:15px}
 
-<body>
-    <script src="script.js" defer></script>
 
-    <main class="document-container">
-        <!-- Header links removed for a cleaner minimal layout -->
+main{display:grid;grid-template-columns:38fr 57fr;gap:5%}
+#left,#preview{min-width:0}
 
-        <section id="about" class="hero-section">
-            <div class="hero-header">
-                <div class="hero-titles">
-                    <p class="section__text__p1">Hello World, I'm</p>
-                    <h1 class="title">Aaryan Biradar</h1>
-                    <h2 class="section__text__p2">a <span></span></h2>
-                </div>
+aside{display:grid;gap:3.3dvh}
+.entry{gap:8px}
+.entry a{font-size:14px;white-space:nowrap}
+@media(max-width:460px){nav{gap:6px;font-size:13px}.entry a{font-size:12px}}
+@media(max-height:720px) and (orientation:portrait){aside{gap:1.45dvh}}
+@media(max-height:480px){aside{gap:1.2dvh}}
+button{cursor:pointer;background:none;border:0;padding:0;gap:16px;text-align:left}
+.media{position:relative;aspect-ratio:16/9;border-radius:6px;overflow:hidden;background:#111}
+video,img,svg{position:absolute;width:100%;height:100%;object-fit:cover}
 
-                <div class="hero-pic">
-                    <img src="./assets/profile-pic.png" alt="Aaryan Biradar Profile Picture">
-                </div>
-            </div>
+.thumb{width:min(8vw,14dvh);flex:none}
+.thumb small{display:none}
+[aria-pressed=true] .thumb{outline:2px solid #222;outline-offset:3px;filter:none}
 
-            <p class="intro-text">
-                I'm a third-year Computer Science student at <a href="https://carleton.ca/" target="_blank"
-                    rel="noopener noreferrer" class="inline-link">Carleton University</a>. Currently I'm building out
-                RAG-based architectures, organizing <a href="https://buildersundays.ca/" target="_blank"
-                    rel="noopener noreferrer" class="inline-link">Builder Sundays</a> Ottawa, and
-                scaling my latest project. I'm always looking for new challenges; let’s connect!
-            </p>
-
-            <div id="social-container">
-                <img src="./assets/Icons/linkedin.png" alt="My LinkedIn profile" class="icon"
-                    onclick="window.open('https://www.linkedin.com/in/aaryan-biradar/', '_blank')" />
-                <img src="./assets/Icons/github.png" alt="My GitHub profile" class="icon"
-                    onclick="window.open('https://github.com/Aaryan-Biradar', '_blank')" />
-                <img src="./assets/Icons/email.png" alt="My Email" class="icon email-icon"
-                    onclick="location.href='mailto:aaryan.biradar@example.com'" />
-                <img src="./assets/Icons/CVIcon.png" alt="My Resume/CV" class="icon"
-                    onclick="window.open('./assets/Aaryan_Biradar_Resume.pdf', '_blank')" />
-            </div>
-        </section>
-
-        <section id="experience" class="doc-section">
-            <div class="section-header-row">
-                <h2 class="section-title" style="margin-bottom:0;">What I've been doing</h2>
-                <span class="section-hint"></span>
-            </div>
-
-            <div class="exp-list">
-                <!-- Ciena Experience Card (Nested Roles) -->
-                <div class="exp-card">
-                    <!-- Ciena Banner (Moved to individual roles) -->
-
-                    <div class="exp-content">
-                        <div class="exp-header">
-                            <div class="exp-logo">
-                                <!-- Ciena Logo -->
-                                <a href="https://www.ciena.com/" target="_blank" rel="noopener noreferrer">
-                                    <img src="./assets/Expirences/ciena.png" alt="Ciena Logo" class="company-logo">
-                                </a>
-                            </div>
-                            <div class="exp-titles">
-                                <div class="exp-title-row">
-                                    <h3><a href="https://www.ciena.com/" target="_blank" rel="noopener noreferrer"
-                                            class="company-link">Ciena</a></h3>
-                                    <span class="exp-date">10 months</span>
-                                </div>
-                                <p>Ottawa, Ontario, Canada</p>
-                            </div>
-                        </div>
-
-                        <!-- Nested Roles Timeline -->
-                        <div class="nested-roles">
-                            <!-- AI Software Engineer Intern -->
-                            <div class="role-item" data-modal-title="AI Software Engineer Intern"
-                                data-modal-company="Ciena" data-modal-dates="May 2026 - Present"
-                                data-modal-bullets="Connect to stay updated!">
-                                <div class="role-bg"
-                                    style="background-image: url('./assets/Expirences/TempBanner.png'); background-position: right 50%; background-size: 55%;">
-                                </div>
-                                <div class="role-header">
-                                    <h4>AI Software Engineer Intern</h4>
-                                    <span class="role-date">Incoming May 2026</span>
-                                </div>
-                                <p class="role-summary">Excited to join Ciena's AI team to make the internet go brrr</p>
-                                <div class="role-tech-stack">
-                                    <div class="tech-stack">
-                                        <span class="tech-tag">Follow my journey to find out!</span>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <!-- SWE Intern -->
-                            <div class="role-item" data-modal-title="Software Engineer Intern"
-                                data-modal-company="Ciena" data-modal-dates="Sep 2025 - Present"
-                                data-modal-bullets="Architected an **Agentic AI framework** to dynamically generate **Directed Acyclic Graphs (DAGs)**, automating and parallelizing large-scale test execution workflows.||Engineered an end-to-end debugging pipeline using **LLMs** to ingest real-time container logs and instantly identify root causes of microservice failures.||Validated complex networking dependencies by integrating **Yang models**, ensuring AI-generated test paths strictly adhered to system protocols.||Accelerated system sanity testing from **hours to minutes** and successfully adapted the proof-of-concept pipeline across both **DCom and RLS** environments."
-                                data-modal-tech="Python||Agentic AI||LLMs||Directed Acyclic Graphs (DAG)||Yang Models||Microservices||JSON||Log Analysis">
-                                <div class="role-bg"
-                                    style="background-image: url('./assets/Expirences/CienaBanner2.jpg'); background-position: right 20%; background-size: 55%;">
-                                </div>
-                                <div class="role-header">
-                                    <h4>Software Engineer Intern</h4>
-                                    <span class="role-date">Sep 2025 - Present</span>
-                                </div>
-                                <p class="role-summary">Using AI agents to speed up system testing and automate
-                                    root-cause analysis</p>
-                                <div class="role-tech-stack">
-                                    <div class="tech-stack">
-                                        <span class="tech-tag">Python</span>
-                                        <span class="tech-tag">Agentic AI</span>
-                                        <span class="tech-tag">LLMs</span>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <!-- Tools Intern -->
-                            <div class="role-item" data-modal-title="Software Engineer and Tools Developer Intern"
-                                data-modal-company="Ciena" data-modal-dates="May 2025 - Aug 2025"
-                                data-modal-bullets="Evaluated **LLM code generation metrics** and presented findings to VP-leadership to guide **AI roadmaps**.||Engineered a **multi-threaded Python tool** to identify **5,000+ dead functions** in large-scale codebases.||Automated **Jenkins CI/CD checks** and resolved Protocol Buffer errors for stable **Agile deployments**.||Boosted Core Library test coverage by **20%** across **50k+ lines** using automated unit test tools."
-                                data-modal-tech="Python||C++||RESTful APIs||Microservices||Agile||Jenkins CI/CD||Git||Protocol Buffers">
-                                <div class="role-bg"
-                                    style="background-image: url('./assets/Expirences/CienaBanner.png'); background-position: right 25%; background-size: 55%;">
-                                </div>
-                                <div class="role-header">
-                                    <h4>Software Engineer and Tools Developer Intern</h4>
-                                    <span class="role-date">May 2025 - Aug 2025</span>
-                                </div>
-                                <p class="role-summary">Building automation tools to remove dead code</p>
-                                <div class="role-tech-stack">
-                                    <div class="tech-stack">
-                                        <span class="tech-tag">Python</span>
-                                        <span class="tech-tag">RESTful APIs</span>
-                                        <span class="tech-tag">Jenkins CI/CD</span>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- CU in Space Experience Card -->
-            <div class="exp-card" data-modal-title="AI Software Engineer" data-modal-company="CU in Space"
-                data-modal-dates="Jan 2026 - Present"
-                data-modal-bullets="Engineering a **Hybrid Search Engine** by initializing a vector database and implementing **keyword** and **semantic search** to ensure accurate document retrieval. || Designing **AI Logic** and Safety Layers to create **Confidence Gate thresholds** and automated **citation systems** that prevent hallucinations in technical rocketry data."
-                data-modal-tech="Python||Machine Learning||Vector Databases||RAG||Semantic Search">
-                <div class="exp-bg"
-                    style="background-image: url('./assets/Expirences/CuinSpaceBanner.jpg'); background-position: right 20%; background-size: cover;">
-                </div>
-
-                <div class="exp-content">
-                    <div class="exp-header">
-                        <div class="exp-logo">
-                            <a href="https://www.cuinspace.ca/" target="_blank" rel="noopener noreferrer">
-                                <img src="./assets/Expirences/CUinSpace.png" alt="CU in Space Logo"
-                                    class="company-logo">
-                            </a>
-                        </div>
-                        <div class="exp-titles">
-                            <div class="exp-title-row">
-                                <h3>AI Software Engineer</h3>
-                                <span class="exp-date">Jan 2026 - Present</span>
-                            </div>
-                            <p><a href="https://www.cuinspace.ca/" target="_blank" rel="noopener noreferrer"
-                                    class="company-link">CU in Space</a></p>
-                        </div>
-                    </div>
-
-                    <p class="exp-summary">Building a RAG-powered search engine for Canada's student rocketry team</p>
-
-                    <div class="exp-details">
-                        <div class="tech-stack">
-                            <span class="tech-tag">Python</span>
-                            <span class="tech-tag">Machine Learning</span>
-                            <span class="tech-tag">Vector Databases</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Shopify Experience Card -->
-            <div class="exp-card" data-modal-title="Active Member" data-modal-company="Shopify Builder Sunday"
-                data-modal-dates="Jan 2026 - Present"
-                data-modal-bullets="Initiated the expansion of Builder Sundays to Ottawa by identifying a gap in the local tech scene and mobilizing a community of **50+ developers** and founders.">
-                <div class="exp-bg"
-                    style="background-image: url('./assets/Expirences/ShopifyBanner.jpg'); background-position: right 40%; background-size: 60%;">
-                </div>
-
-                <div class="exp-content">
-                    <div class="exp-header">
-                        <div class="exp-logo">
-                            <a href="https://buildersundays.ca/" target="_blank" rel="noopener noreferrer">
-                                <img src="./assets/Expirences/Shopify.png" alt="Shopify Logo" class="company-logo">
-                            </a>
-                        </div>
-                        <div class="exp-titles">
-                            <div class="exp-title-row">
-                                <h3>Active Member</h3>
-                                <span class="exp-date">Jan 2026 - Present</span>
-                            </div>
-                            <p><a href="https://buildersundays.ca/" target="_blank" rel="noopener noreferrer"
-                                    class="company-link">Shopify Builder Sunday</a></p>
-                        </div>
-                    </div>
-
-                    <p class="exp-summary">Expanding Ottawa's builder community with weekly hack sessions</p>
-
-                    <div class="exp-details">
-                        <div class="tech-stack">
-                            <span class="tech-tag">Community Building</span>
-                            <span class="tech-tag">Event Planning</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Carleton Experience Card -->
-            <!-- <div class="exp-card" data-modal-title="Peer Mentor" data-modal-company="Carleton University"
-                data-modal-dates="Sept 2025 - Dec 2025"
-                data-modal-bullets="Orchestrated weekly **technical reviews** for **15+ peers** in Data Structures, Algorithms, and Statistics.||Achieved **20% higher peer grades** through structured whiteboard sessions and collaborative problem-solving.||Mastered complex logic and algorithmic foundations while mentoring students on **technical coursework**.">
-                <div class="exp-bg"
-                    style="background-color: #f1f1f1; background-position: right 20%; background-size: cover;">
-                </div>
-
-                <div class="exp-content">
-                    <div class="exp-header">
-                        <div class="exp-logo">
-                            <a href="https://carleton.ca/" target="_blank" rel="noopener noreferrer">
-                                <img src="./assets/Expirences/CarletonLogo.png" alt="Carleton Logo"
-                                    class="company-logo carleton-logo">
-                            </a>
-                        </div>
-                        <div class="exp-titles">
-                            <div class="exp-title-row">
-                                <h3>Peer Mentor</h3>
-                                <span class="exp-date">Sept 2025 - Dec 2025</span>
-                            </div>
-                            <p><a href="https://carleton.ca/" target="_blank" rel="noopener noreferrer"
-                                    class="company-link">Carleton University</a></p>
-                        </div>
-                    </div>
-
-                    <p class="exp-summary">Mentoring 15+ peers in Data Structures, Algorithms, and Statistics</p>
-
-                    <div class="exp-details">
-                        <div class="tech-stack">
-                            <span class="tech-tag">DSA</span>
-                            <span class="tech-tag">Statistics</span>
-                            <span class="tech-tag">Mentorship</span>
-                        </div>
-                    </div>
-                </div>
-            </div> -->
-
-            <!-- Example Card 2 -->
-            <div class="exp-card" data-modal-title="Coding Bootcamp Founder"
-                data-modal-company="Dovercourt Recreation Centre" data-modal-dates="Jan 2024 – Jun 2024"
-                data-modal-bullets="Designed a **20-week Python curriculum** covering Recursion and Big-O notation for **25+ youth students**.||Founded and launched a youth coding program to provide **accessible technical education** within the community.||Mentored 25+ students in **computational thinking** and foundational programming through hands-on Python labs.">
-                <div class="exp-bg"
-                    style="background-image: url('./assets/Expirences/DCRBanner.png'); background-position: right 40%; background-size: 60%;">
-                </div>
-
-                <div class="exp-content">
-                    <div class="exp-header">
-                        <div class="exp-logo">
-                            <!-- Dovercourt Logo -->
-                            <a href="https://dovercourt.org/" target="_blank" rel="noopener noreferrer">
-                                <img src="./assets/Expirences/DCRlogo.png" alt="Dovercourt Logo" class="company-logo">
-                            </a>
-                        </div>
-                        <div class="exp-titles">
-                            <div class="exp-title-row">
-                                <h3>Coding Bootcamp Founder</h3>
-                                <span class="exp-date">Jan 2024 – Jun 2024</span>
-                            </div>
-                            <p><a href="https://dovercourt.org/" target="_blank" rel="noopener noreferrer"
-                                    class="company-link">Dovercourt Recreation Centre (Non-Profit)</a></p>
-                        </div>
-                    </div>
-
-                    <p class="exp-summary">Founded a 20-week Python bootcamp for 25+ youth at a community rec centre</p>
-
-                    <div class="exp-details">
-                        <div class="tech-stack">
-                            <span class="tech-tag">Python</span>
-                            <span class="tech-tag">Recursion</span>
-                            <span class="tech-tag">Big-O Notation</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            </div>
-        </section>
-
-        <section id="projects" class="doc-section">
-            <div class="section-header-row">
-                <h2 class="section-title" style="margin-bottom:0;">What I've been building </h2>
-            </div>
-            <p class="intro-text" style="font-size: 1rem; margin-bottom: 2rem;">
-                I’ve competed in 10+ hackathons, teaming up with other builders to ship projects in under 36 hours. It’s
-                where I’ve done some of my favorite work, here are a few highlights:
-            </p>
-            <div class="projects-grid">
-                <!-- Amplify Project (Temporarily Hidden)
-                <a href="https://github.com/clam433/githappens" target="_blank" rel="noopener noreferrer"
-                    class="project-card">
-                    <div class="project-media">
-                        <iframe
-                            src="https://www.youtube.com/embed/m5lNXP6PWW0?autoplay=1&mute=1&loop=1&playlist=m5lNXP6PWW0&controls=0&disablekb=1&fs=0&modestbranding=1&playsinline=1"
-                            frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
-                    </div>
-                    <div class="project-content">
-                        <div class="project-header">
-                            <h3>Amplify</h3>
-                            <img src="./assets/Icons/github.png" alt="GitHub Repository" class="project-icon">
-                        </div>
-                        <p class="project-desc">E-commerce AI dynamically updating UIs in real-time to boost conversion.
-                        </p>
-                        <div class="tech-stack">
-                            <span class="tech-tag">React</span>
-                            <span class="tech-tag">Node.js</span>
-                            <span class="tech-tag">TypeScript</span>
-                        </div>
-                    </div>
-                </a>
-                -->
-
-                <!-- Sentinel Project -->
-                <a href="https://sentinel-six-lyart.vercel.app/" target="_blank" rel="noopener noreferrer"
-                    class="project-card">
-                    <div class="project-media">
-                        <iframe
-                            src="https://www.youtube.com/embed/U0l-6MOTziM?autoplay=1&mute=1&loop=1&playlist=U0l-6MOTziM&controls=0&disablekb=1&fs=0&modestbranding=1&playsinline=1"
-                            frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
-                    </div>
-                    <div class="project-content">
-                        <div class="project-header">
-                            <h3>Sentinel</h3>
-                            <img src="./assets/Icons/github.png" alt="GitHub Repository" class="project-icon"
-                                onclick="event.preventDefault(); event.stopPropagation(); window.open('https://github.com/samith01/NationalBankHachathon', '_blank')">
-                        </div>
-                        <p class="project-desc">An ML tool that analyzes your trade history to find hidden biases.
-                        </p>
-                        <div class="tech-stack">
-                            <span class="tech-tag">React</span>
-                            <span class="tech-tag">TypeScript</span>
-                            <span class="tech-tag">FastAPI</span>
-                            <span class="tech-tag">XGBoost</span>
-                        </div>
-                    </div>
-                </a>
-
-                <!-- TutorLink Project -->
-                <a href="https://tutor-link-bay.vercel.app" target="_blank" rel="noopener noreferrer"
-                    class="project-card">
-                    <div class="project-media">
-                        <iframe
-                            src="https://www.youtube.com/embed/SeVZJWTplcs?autoplay=1&mute=1&loop=1&playlist=SeVZJWTplcs&controls=0&disablekb=1&fs=0&modestbranding=1&playsinline=1"
-                            frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
-                    </div>
-                    <div class="project-content">
-                        <div class="project-header">
-                            <h3>TutorLink</h3>
-                            <img src="./assets/Icons/github.png" alt="GitHub Repository" class="project-icon"
-                                onclick="event.preventDefault(); event.stopPropagation(); window.open('https://github.com/yasminmahdi06/TutorLink', '_blank')">
-                        </div>
-                        <p class="project-desc">A peer‑to‑peer tutoring platform connecting students with tutors.</p>
-                        <div class="tech-stack">
-                            <span class="tech-tag">React</span>
-                            <span class="tech-tag">TypeScript</span>
-                            <span class="tech-tag">Firebase</span>
-                            <span class="tech-tag">Tailwind</span>
-                        </div>
-                    </div>
-                </a>
-            </div>
-        </section>
-
-        <footer id="contact" class="doc-footer">
-            <p>&copy; 2026 Aaryan Biradar</p>
-            <div class="footer-socials">
-                <a href="https://www.linkedin.com/in/aaryan-biradar/" target="_blank" rel="noopener noreferrer">
-                    <img src="./assets/Icons/linkedin.png" alt="LinkedIn" class="footer-icon">
-                </a>
-                <a href="https://github.com/Aaryan-Biradar" target="_blank" rel="noopener noreferrer">
-                    <img src="./assets/Icons/github.png" alt="GitHub" class="footer-icon">
-                </a>
-                <a href="mailto:aaryan.biradar@example.com">
-                    <img src="./assets/Icons/email.png" alt="Email" class="footer-icon">
-                </a>
-                <a href="./assets/Aaryan_Biradar_Resume.pdf" target="_blank" rel="noopener noreferrer">
-                    <img src="./assets/Icons/CVIcon.png" alt="CV Document" class="footer-icon">
-                </a>
-            </div>
-        </footer>
-
-    </main>
-
-    <!-- Experience Details Modal -->
-    <div id="exp-modal" class="modal-overlay">
-        <div class="modal-container">
-            <button class="modal-close">&times;</button>
-            <div class="modal-header">
-                <div>
-                    <h2 id="modal-title">Role Title</h2>
-                    <p id="modal-company">Company</p>
-                </div>
-                <span id="modal-date" class="modal-date-badge">Date</span>
-            </div>
-            <div class="modal-body">
-                <ul id="modal-bullets">
-                </ul>
-                <div id="modal-tech-stack" class="tech-stack"
-                    style="margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid #eaeaea;">
-                </div>
-            </div>
-        </div>
-    </div>
-
-</body>
+b{font-size:clamp(16px,1.35vw,20px);letter-spacing:-.04em;font-weight:600}
+em{display:block;font-style:normal;font-size:14px;margin-top:3px}
 
 
 
+.caption{margin-top:14px}
 
+.row span{gap:15px;font-size:14px;white-space:nowrap}
 
+.caption p{font-size:15px;margin-top:5px}
 
+small{position:absolute;bottom:12px;left:12px}
+path{stroke-dasharray:1;animation:draw 5s infinite}@keyframes draw{0%{stroke-dashoffset:1}65%,100%{stroke-dashoffset:0}}
+.scan{animation:scan 3s infinite alternate}@keyframes scan{to{transform:translateY(150px)}}.paused *{animation-play-state:paused}
+@media(max-height:700px),(max-width:1050px){
+body{padding:3dvh 0;width:94%}header{margin-bottom:3dvh;padding-bottom:2.5dvh}aside{gap:2.4dvh}main{gap:3%;grid-template-columns:42fr 55fr}button{gap:10px}em,.entry a{font-size:13px}nav{gap:14px}.row span{gap:9px}}
+@media(max-width:800px) and (orientation:portrait){
+body{width:90%;max-width:54dvh;padding:2dvh 0}
+header{display:block;margin-bottom:1.6dvh;padding-bottom:1.6dvh}
+h1{font-size:26px}
+nav{justify-content:space-between;font-size:14px;margin-top:9px}
 
+main{display:flex;flex-direction:column;gap:1.7dvh}
+#preview{order:-1}
+#left{border-top:1px solid #d8d8d8;padding-top:1.4dvh}
+.caption{margin-top:5px}
+.row span{font-size:12px;gap:8px}
+aside{gap:2dvh}.thumb{width:9dvh}b{font-size:15px}em{margin:0;font-size:12px}
 
+}
+@media(max-height:570px){body{max-width:none}main{grid-template-columns:46fr 51fr}#preview{max-width:104dvh}h1{font-size:23px}nav{font-size:13px}.entry button{line-height:1.15}b{font-size:14px}em{font-size:12px}.caption{margin-top:4px}}
+video{object-fit:contain}
+@media(min-width:801px),(orientation:landscape){
+ main{row-gap:2dvh;grid-template-columns:minmax(0,38fr) minmax(0,57fr)}
+ #left,#preview,article{display:contents}
 
+ aside{grid-area:1/1;display:flex;flex-direction:column;gap:8px}
+ main:before{content:"";grid-area:1/2;aspect-ratio:16/9;width:100%;align-self:start}
+ article>.media{grid-area:1/2;aspect-ratio:auto;min-height:0}
+ .entry{flex:1}
+ .entry button{align-self:stretch}
+ .thumb{width:min(10.4vw,166px,19dvh);min-height:min(4.8vw,77px,8.4dvh);align-self:stretch;aspect-ratio:auto}
+ .caption{margin:0}
+ .caption{grid-area:2/2}
 
+ .caption{align-self:first baseline}
 
+ button{line-height:1.22;gap:1vw}
+}
+@media(max-width:1150px),(max-height:660px){
+ main{grid-template-columns:minmax(0,43fr) minmax(0,54fr)}
+ b{font-size:15px}em{font-size:12px;margin-top:1px}
+}
+@media(max-width:800px) and (orientation:portrait){
+ aside{gap:.8dvh}.thumb{width:9.5dvh}button{line-height:1.18}
+ .row span{font-size:11px}
+}
+@media(max-height:570px){aside{gap:4px}button{gap:6px}b{font-size:13px}em,.entry a{font-size:11px}}
+@media(max-width:800px) and (orientation:portrait) and (max-height:760px){
+ body{padding:1dvh 0;max-width:49dvh}
+ button{line-height:1.1}aside{gap:4px}
+}
+@media(max-height:570px){nav{margin-top:2px}header{margin-bottom:6px;padding-bottom:6px}}
+.row .pager{gap:5px;font-variant-numeric:tabular-nums;color:#555}
+.pager button{justify-content:center;width:30px;height:30px;font:20px/1 Arial;color:#222}
+.pager button:hover,.pager button:focus-visible{background:#eee;border-radius:50%}
+.pager .speaker-icon{position:static;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+.pager .speaker-icon path{stroke-dasharray:none;animation:none}
+.pager .volume-toggle{flex:none;margin-right:3px}
+@media(max-width:390px){.pager .speaker-icon{width:17px;height:17px}.pager .volume-toggle{margin-right:0}.row .pager{gap:1px}}
+aside button:hover b{text-decoration:underline;text-underline-offset:3px}
+@media(max-width:390px){.row .pager{gap:2px}.pager button{width:24px}}
+.about{grid-area:2/1;position:relative}
+.about::before{content:"";position:absolute;inset:-.75dvh 0 auto;border-top:1px solid #d8d8d8}
+.about h2{font-size:16px;line-height:30px;letter-spacing:-.03em}
+.about p,.caption p{margin-top:5px;font-size:15px;line-height:1.45;text-wrap:pretty}
+@media(max-height:700px),(max-width:1100px){
+ .about p,.caption p{font-size:14px;line-height:1.35}
+}
+@media(max-width:800px) and (orientation:portrait),(max-height:520px){
+ .detail{display:none}
+ .about p,.caption p{font-size:13px;line-height:1.25;margin:0}
+ .about{margin-top:1.8dvh}
+ .about h2{font-size:14px;line-height:22px}
+}
+@media(max-width:800px) and (orientation:portrait) and (max-height:810px){
+ em{display:none} .thumb{width:8.4dvh}
+}
+@media(max-height:520px) and (orientation:landscape){
+ body{padding:1dvh 0}main{row-gap:4px}
+}
+</style><header><h1>Aaryan Biradar</h1>
+<nav><a href="https://github.com/Aaryan-Biradar">GitHub</a><a href="mailto:aaryan.biradar@outlook.com">Email</a><a href="Aaryan_Biradar_Resume_ML.pdf" target="_blank" rel="noopener">Resume</a></nav></header>
 
+<main><div id="left"><aside aria-label="Choose a project"></aside><section class="about"><h2>About me</h2><p>I’m into machine learning, especially computer vision. I like cooking, love sushi, and I’m always up for a game of <a href="https://en.wikipedia.org/wiki/Hanabi_(card_game)" target="_blank" rel="noopener">Hanabi</a>.</p></section></div><div id=preview></div></main>
+<script>
+const projects=[
+['CADEX','Hack the North winner','I co-built CADEX to turn photos and a few measurements into editable 3D models.<span class="detail"> It writes CadQuery code, checks the geometry, and tries again if the shape doesn’t work. We won at Hack the North.</span>','https://youtu.be/ib4n04WRrVw',"cadex.mp4",5],
+['Sketchy AI','Computer vision','You get 20 seconds to draw while two neural networks race to guess your sketch.<span class="detail"> Watch what happens when I add the lens. Both models go from guessing “pillow” to recognising a camera.</span>','https://boehseph.github.io/sketchy-ahh-ai/','posts/sketch-demo.mp4',0],
+['Amplitude','Intern recap','I built Amplitude’s Discord integration so teams can ask about product usage right in chat.<span class="detail"> Ask “How many people tried our new feature this week?” and get the answer in the same channel. It handled over 10,000 queries a week.</span>','https://amplitude.com/blog/analytics-in-discord','recap.mp4',6],
+['cuThere','cuThere demo','I co-built cuThere so students can find campus events without following 120+ clubs on Instagram.<span class="detail"> A vision model reads over 200 flyers a week and pulls out event details. More than 1,000 students use it to search events and add them to their calendars.</span>','https://cuthere.app','campus.mp4',0],
+['Tonybot','Hiwonder demo','I’m testing how well AI models can predict a humanoid robot’s next move.<span class="detail"> If the robot reaches for a block, will it pick it up or knock it over? I compare each prediction with what happens in a simulation or on the robot itself.</span>','https://www.youtube.com/watch?v=gru6s0TvfqI&t=222s','tonybot.mp4',222]]
+const posts=['cadex','quick-draw','amplitude','cuthere','tonybot'].map(slug=>'posts/'+slug+'.html')
+const sources=['YouTube','Play game','Amplitude blog','Website','YouTube']
+const extras=[
+ ['Devpost','https://devpost.com/software/cadex'],
+ ['GitHub','https://github.com/boehseph/sketchy-ahh-ai'],
+ ['Project #2','https://youtu.be/VC4pSaGLjOs'],
+ ['GitHub','https://github.com/Aaryan-Biradar/cuThere']
+]
+const videos='videos/'
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
+document.body.classList.toggle('paused',reduced)
+const order=[2,4,1,3,0]
+let current=2,muted=false,lastVolume=1
+function speakerIcon(silent){
+ return `<svg class="speaker-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z"/>${silent?'<path d="m16 9 5 6m0-6-5 6"/>':'<path d="M16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/>'}</svg>`
+}
+function syncVolume(v){
+ if(!v||!v.isConnected)return
+ muted=v.muted||v.volume===0
+ if(v.volume>0)lastVolume=v.volume
+ const btn=preview.querySelector('[data-volume]')
+ if(!btn)return
+ btn.innerHTML=speakerIcon(muted)
+ btn.setAttribute('aria-label',muted?'Unmute video':'Mute video')
+ btn.setAttribute('aria-pressed',String(muted))
+ btn.title=muted?'Unmute video':'Mute video'
+}
+async function playback(v){
+ if(!v)return
+ v.muted=muted;v.volume=lastVolume
+ v.onvolumechange=()=>syncVolume(v)
+ syncVolume(v)
+ if(reduced)return
+ try{await v.play()}catch(err){
+  if(!v.isConnected||err.name!=='NotAllowedError')return
+  v.muted=true
+  try{await v.play()}catch{/* Native controls remain available. */}
+ }
+ syncVolume(v)
+}
+function card(i){
+let [title,tag,desc,url,file,start]=projects[i]
+const links=[[sources[i],url],extras[i]].filter(Boolean).map(([label,href])=>`<a target="_blank" rel="noopener" href="${href}">${label}</a>`).join('')
+const media=`<video playsinline loop controls aria-label="${tag}" src="${i===1?file:(i===4?'':videos)+encodeURIComponent(file)}#t=${start}"></video>`
+return `<article><div class="media">${media}</div><div class="caption"><div class="row"><span>${links}</span><span class="pager"><button class="volume-toggle" data-volume aria-label="Mute video" aria-pressed="false">${speakerIcon(muted)}</button><button aria-label="Previous project" data-step="-1">←</button><output aria-label="Project position">${order.indexOf(i)+1} / ${order.length}</output><button aria-label="Next project" data-step="1">→</button></span></div><p>${desc}</p></div></article>`
+}
 
-
-
-
-
-
-</html>
+const notes=['Build editable CAD from photos','Two AIs race to name your sketch in 20 seconds','Query app usage in Discord','Turn club Instagram posts into a campus calendar','Test whether AI can predict a robot’s next move']
+const list=document.querySelector('aside'),preview=document.querySelector('#preview')
+const picks=new URLSearchParams(location.search).get('thumbs')
+const approvedThumbs=['approved-amplitude.jpg','a1.jpg','approved-quick-draw.jpg','approved-cuthere-red.jpg','approved-cadex.jpg']
+function thumbnail(i){
+ const id=order.indexOf(i)
+ const file=/^[abc]{5}$/.test(picks||'')?picks[id]+id+'.jpg':approvedThumbs[id]
+ return `<span class="media thumb"><img alt="" src="thumbs/${file}"></span>`
+}
+preview.addEventListener('click',event=>{
+ const volumeButton=event.target.closest('[data-volume]')
+ if(volumeButton){
+  const v=preview.querySelector('video')
+  if(v){if(v.muted||v.volume===0){v.muted=false;if(v.volume===0)v.volume=lastVolume}else v.muted=true;syncVolume(v)}
+  return
+ }
+ const button=event.target.closest('[data-step]')
+ if(!button)return
+ const step=Number(button.dataset.step)
+ choose(order[(order.indexOf(current)+step+order.length)%order.length])
+ preview.querySelector(`[data-step="${step}"]`).focus({preventScroll:true})
+})
+function choose(i){
+ current=i
+ Array.from(list.children).forEach((b,j)=>b.querySelector('button').setAttribute('aria-pressed',order[j]===current))
+ preview.innerHTML=card(current)
+ const video=preview.querySelector('video')
+ if(i===4){
+  video.loop=false
+  video.onended=()=>{video.currentTime=projects[i][5];playback(video)}
+ }
+ playback(video)
+}
+list.innerHTML=order.map(i=>projects[i]).map(([name],position)=>`<div class="entry"><button>${thumbnail(order[position])}<span><b>${name}</b><em>${notes[order[position]]}</em></span></button><a aria-label="Read more about ${name}" href="${posts[order[position]]}">Read more</a></div>`).join('')
+ list.querySelectorAll('button').forEach((b,position)=>{
+ const i=order[position]
+ b.onclick=()=>{if(i!==current)choose(i);else{const v=preview.querySelector('video');if(v&&v.muted&&!muted)v.muted=false}}
+ })
+ const linkedProject=posts.indexOf('posts/'+location.hash.slice(1)+'.html')
+ choose(linkedProject<0?order[0]:linkedProject)
+</script></html>

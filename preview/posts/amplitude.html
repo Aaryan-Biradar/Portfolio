@@ -22,26 +22,15 @@ article{grid-area:story;color:#454545;text-wrap:pretty}
 p{margin:0}
 p+p{margin-top:.65em}
 footer{grid-area:links}
-body[data-view=essay] main{grid-template-areas:"title" "story" "video" "links";max-width:620px}
-body[data-view=essay] article{font:18px/1.5 Georgia,serif}
-body[data-view=essay] video{max-width:60vh;justify-self:center}
-body[data-view=split] main{width:100%;grid-template-columns:36fr 56fr;column-gap:8%;grid-template-areas:"title video" "story video" "links video";align-content:center;min-height:72vh}
-body[data-view=split] video{align-self:center}
 @media(max-height:680px){
  header{padding:1.6vh 0}main{margin:2vh auto;gap:9px;width:min(100%,76vh)}
- article,body[data-view=essay] article{font-size:14px;line-height:1.35}
- body[data-view=essay] video{max-width:50vh}
 }
 @media(max-width:760px){
  header,nav,footer{gap:12px;font-size:13px}
  header{flex-wrap:wrap}
- main,body[data-view=split] main{width:100%;min-height:0;grid-template-columns:1fr;grid-template-areas:"title" "video" "story" "links"}
- body[data-view=split] main{grid-template-areas:"video" "title" "story" "links"}
- article,body[data-view=essay] article{font-size:15px;line-height:1.4}
  main{margin:2.5vh auto;gap:12px}
 }
-@media(max-width:370px){header,nav{gap:8px;font-size:12px}small{font-size:12px}article,body[data-view=essay] article{font-size:13px}h1{font-size:23px}main{margin:9px auto;gap:8px}}
-body[data-view=guide] main,body:not([data-view=guide]) .guide{display:none}
+
 .guide{max-width:680px;margin:clamp(18px,5vh,56px) auto;font-size:17px;line-height:1.5;color:#363636}
 .guide h1,.guide h2{color:#171717}
 .guide h2{font-size:20px;letter-spacing:-.03em;margin:1.2em 0 .4em}
@@ -118,21 +107,9 @@ dialog button{display:block;margin:0 0 10px auto}
 @media(max-width:500px){.route{font-size:12px;gap:4px}}
 </style>
 <header>
-<a href="../index.html">← Aaryan Biradar</a>
-<nav aria-label="Compare prototypes">
-<a href="#video">A · Video</a><a href="#essay">B · Essay</a><a href="#split">C · Split</a><a href="#guide">D · Guide</a>
-</nav>
+<a href="/">← Aaryan Biradar</a>
+<span>Amplitude</span>
 </header>
-<main>
-<section><small>Amplitude &nbsp; / &nbsp; Summer 2026</small>
-<h1>Bringing Amplitude to Discord</h1></section>
-<video controls playsinline loop aria-label="My Amplitude internship recap"></video>
-<article>
-<p>“How many people tried our new feature this week?” I wanted teams to get an answer right where they asked the question, in Discord.</p>
-<p>During my internship, I built an integration that turns a message into a query for Amplitude and posts the answer back in the channel. It handled over 10,000 questions a week.</p>
-</article>
-<footer><a href="https://amplitude.com/blog/analytics-in-discord">Amplitude blog</a><a href="https://youtu.be/VC4pSaGLjOs">Login redesign</a></footer>
-</main>
 <div class="guide">
 <small>Amplitude &nbsp; / &nbsp; Summer 2026</small>
 <h1>Building Amplitude for Discord</h1>
@@ -187,9 +164,9 @@ dialog button{display:block;margin:0 0 10px auto}
 <a href="https://amplitude.com/docs/amplitude-ai/slack-teams">Global Agent docs</a>
 <a href="https://www.amplitude.com/releases/amplitude-global-agent-in-discord">Release notes</a></footer>
 </div>
-<dialog aria-label="Internship recap"><button>Close ×</button></dialog>
+<dialog aria-label="Internship recap"><button type="button" aria-label="Close internship recap">Close ×</button><video controls playsinline loop preload="none" aria-label="My Amplitude internship recap"></video></dialog>
 <script>
-const video=document.querySelector('main video')
+const video=document.querySelector('dialog video')
 const talk=document.querySelector('.talk')
 for(const link of document.querySelectorAll('[data-talk]')){
  link.onclick=event=>{
@@ -202,32 +179,13 @@ for(const link of document.querySelectorAll('[data-talk]')){
 const modal=document.querySelector('dialog')
 document.querySelector('#watch').onclick=()=>{
  talk.pause()
- modal.append(video)
+ if(!video.getAttribute('src'))video.src='../videos/recap.mp4#t=6'
  modal.showModal()
  video.muted=false
  video.play().catch(()=>{})
 }
 modal.querySelector('button').onclick=()=>modal.close()
-modal.onclose=()=>{
- video.pause()
- document.querySelector('main').append(video)
-}
-function layout(){
- const view=['video','essay','split'].includes(location.hash.slice(1))?location.hash.slice(1):'guide'
- document.body.dataset.view=view
-
- if(view!=='guide')talk.pause()
- if(view==='guide')video.pause()
- else if(video.src&&autoplay)video.play().catch(()=>{video.muted=true;video.play().catch(()=>{})})
- for(const a of document.querySelectorAll('nav a')){
-  if(a.hash==='#'+view)a.setAttribute('aria-current','page')
-  else a.removeAttribute('aria-current')
- }
-}
-addEventListener('hashchange',layout)
-const autoplay=!matchMedia('(prefers-reduced-motion: reduce)').matches
-video.src='../videos/recap.mp4#t=6'
-layout()
+modal.onclose=()=>video.pause()
 </script>
 <script src="playback.js?v=20261231-loops"></script>
 </html>
